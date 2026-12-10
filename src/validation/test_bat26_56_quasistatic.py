@@ -107,6 +107,29 @@ class Bat2656QuasiStaticTests(unittest.TestCase):
             self.assertLessEqual(abs(r["p_bus_w"]), cfg.bus_power_max_w + 1e-9)
             self.assertGreaterEqual(r["v_unit_v"], 2.50 - 1e-9)
             self.assertLessEqual(r["v_unit_v"], 4.15 + 1e-9)
+            self.assertGreaterEqual(r["v_unit_end_v"], 2.50 - 1e-9)
+            self.assertLessEqual(r["v_unit_end_v"], 4.15 + 1e-9)
+
+    def test_end_of_interval_voltage_and_parallel_strings(self):
+        cfg1 = QuasiStaticConfig(soc_init=0.50, pv_strings_parallel=1)
+        cfg2 = QuasiStaticConfig(soc_init=0.50, pv_strings_parallel=2)
+        r1, s1 = simulate_quasistatic_series(
+            ghi_series_w_m2=[800.0, 0.0],
+            t_amb_series_c=[28.0, 25.0],
+            p_load_series_w=[2000.0, 2000.0],
+            dt_s=3600.0,
+            cfg=cfg1,
+        )
+        r2, s2 = simulate_quasistatic_series(
+            ghi_series_w_m2=[800.0, 0.0],
+            t_amb_series_c=[28.0, 25.0],
+            p_load_series_w=[2000.0, 2000.0],
+            dt_s=3600.0,
+            cfg=cfg2,
+        )
+        self.assertAlmostEqual(r2[0]["p_pv_avail_w"], 2.0 * r1[0]["p_pv_avail_w"], places=9)
+        self.assertEqual(s1["voltage_envelope_violations"], 0.0)
+        self.assertEqual(s2["voltage_envelope_violations"], 0.0)
 
 
 if __name__ == "__main__":

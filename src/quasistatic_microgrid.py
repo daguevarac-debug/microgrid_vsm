@@ -53,6 +53,7 @@ class QuasiStaticConfig:
     soc_max: float = 0.90
     noct_c: float = 45.0  # LONGi LR7-54HJD-500M datasheet rev. BGV02 (20/08/2025): 45 +/- 2 C
     pv_mode: str = "datasheet_consistent"
+    pv_strings_parallel: int = 1
     unit_discharge_max_a: float = 10.0
     unit_charge_max_a: float = 10.0
     bus_current_max_a: float = 20.0
@@ -70,14 +71,20 @@ class QuasiStaticConfig:
             raise ValueError("capacities must be positive")
         if self.pv_mode not in ("datasheet_consistent", "historical"):
             raise ValueError(f"Unsupported pv_mode: {self.pv_mode!r}")
+        if self.pv_strings_parallel < 1:
+            raise ValueError("pv_strings_parallel must be >= 1")
 
 
-def build_default_pv_array(pv_mode: str = "historical") -> PVArraySingleDiode:
-    """Instantiate the repository's LONGi LR7-54HJD-500M 10x1 PV array."""
+def build_default_pv_array(
+    pv_mode: str = "historical",
+    *,
+    strings_in_parallel: int = MICROGRID_PV_ARRAY_PARALLEL_DEFAULT,
+) -> PVArraySingleDiode:
+    """Instantiate the repository's LONGi LR7-54HJD-500M 10xNp PV array."""
     if pv_mode == "datasheet_consistent":
         return build_longi_500m_datasheet_consistent_array(
             modules_in_series=MICROGRID_PV_ARRAY_SERIES_DEFAULT,
-            strings_in_parallel=MICROGRID_PV_ARRAY_PARALLEL_DEFAULT,
+            strings_in_parallel=strings_in_parallel,
         )
     module = PVModuleParams(
         voc_stc=MICROGRID_PV_VOC_STC_V_DEFAULT,
@@ -189,6 +196,9 @@ def step_quasistatic_microgrid(
     tau_s = r1_val * c1_val
     exp_f = math.exp(-dt_s / tau_s)
     vrc_next = vrc_v * exp_f + i_u * r1_val * (1.0 - exp_f)
+    r0_val = float(bess.r0(soh_const))
+    v_unit_start_v = float(res.unit_voltage_v)
+    v_unit_end_v = float(bess.ocv(soc_next)) - vrc_next - r0_val * i_u
 
     return {
         "t_cell_pv_c": t_cell_pv,
@@ -204,7 +214,8 @@ def step_quasistatic_microgrid(
         "p_loss_dcdc_w": float(res.loss_power_w),
         "i_bus_a": float(res.bus_current_a),
         "i_unit_a": i_u,
-        "v_unit_v": float(res.unit_voltage_v),
+        "v_unit_v": v_unit_start_v,
+        "v_unit_end_v": v_unit_end_v,
         "soc_before": soc,
         "soc_after": soc_next,
         "vrc_after_v": vrc_next,
@@ -227,8 +238,7 @@ def simulate_quasistatic_series(
         raise ValueError("all input series must be non-empty and have equal length")
 
     cfg = cfg or QuasiStaticConfig()
-    pv = build_default_pv_array(cfg.pv_mode)
-    soh_const = cfg.q_eff_ah / cfg.q_nom_ref_ah
+    pv = build_default_pv_array(cfg.pv_mode, strings_in_parallel=cfg.pv_strings_parallel)
     bess = SecondLifeBattery1RC(
         r0_nominal_ohm=cfg.r0_nominal_ohm,
         q_nom_ref_ah=cfg.q_nom_ref_ah,
@@ -282,6 +292,16 @@ def simulate_quasistatic_series(
     e_loss_inv_kwh = sum(float(r["p_loss_inv_w"]) for r in rows) * dt_h / 1000.0
     e_loss_dcdc_kwh = sum(float(r["p_loss_dcdc_w"]) for r in rows) * dt_h / 1000.0
     e_bus_net_kwh = sum(float(r["p_bus_w"]) for r in rows) * dt_h / 1000.0
+    e_bank_net_kwh = sum(float(r["p_bank_w"]) for r in rows) * dt_h / 1000.0
+
+    v_all = [float(r["v_unit_v"]) for r in rows] + [float(r["v_unit_end_v"]) for r in rows]
+    v_viol = sum(
+        1 for r in rows
+        if not (2.50 - 1e-9 <= float(r["v_unit_v"]) <= 4.15 + 1e-9)
+        or not (2.50 - 1e-9 <= float(r["v_unit_end_v"]) <= 4.15 + 1e-9)
+    )
+    reserve_steps = sum(1 for r in rows if float(r["soc_after"]) <= cfg.soc_res + 1e-9)
+    sat_steps = sum(1 for r in rows if bool(r["dcdc_saturated"]))
 
     summary = {
         "steps": float(n),
@@ -289,24 +309,29 @@ def simulate_quasistatic_series(
         "e_pv_avail_kwh": e_pv_avail_kwh,
         "e_load_kwh": e_load_kwh,
         "e_supplied_kwh": e_supplied_kwh,
+        "demand_coverage_pct": 100.0 * e_supplied_kwh / e_load_kwh if e_load_kwh > 0 else 100.0,
         "e_ens_kwh": e_ens_kwh,
         "e_curt_kwh": e_curt_kwh,
         "e_loss_inv_kwh": e_loss_inv_kwh,
         "e_loss_dcdc_kwh": e_loss_dcdc_kwh,
         "e_bus_net_kwh": e_bus_net_kwh,
+        "e_bank_net_kwh": e_bank_net_kwh,
         "dc_balance_residual_kwh": e_pv_avail_kwh + e_bus_net_kwh - (e_supplied_kwh + e_loss_inv_kwh + e_curt_kwh),
         "ac_balance_residual_kwh": e_load_kwh - (e_supplied_kwh + e_ens_kwh),
         "soc_init": cfg.soc_init,
         "soc_final": soc,
         "soc_min_observed": min(float(r["soc_after"]) for r in rows),
         "soc_max_observed": max(float(r["soc_after"]) for r in rows),
+        "pct_time_at_reserve": 100.0 * reserve_steps / n,
+        "dcdc_saturated_steps": float(sat_steps),
         "max_abs_i_unit_a": max(abs(float(r["i_unit_a"])) for r in rows),
         "max_abs_i_bus_a": max(abs(float(r["i_bus_a"])) for r in rows),
-        "min_v_unit_v": min(float(r["v_unit_v"]) for r in rows),
-        "max_v_unit_v": max(float(r["v_unit_v"]) for r in rows),
+        "min_v_unit_v": min(v_all),
+        "max_v_unit_v": max(v_all),
+        "voltage_envelope_violations": float(v_viol),
         "throughput_abs_ah": throughput_ah,
         "efc_ini_44_1ah": throughput_ah / (2.0 * cfg.q_eff_ah),
-        "efc_eff": throughput_ah / (2.0 * cfg.q_eff_ah),  # constant Q_eff=44.1 Ah in Stage 2B
+        "efc_eff": throughput_ah / (2.0 * cfg.q_eff_ah),
         "efc_nom_66ah": throughput_ah / (2.0 * cfg.q_nom_ref_ah),
     }
     return rows, summary
