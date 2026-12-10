@@ -193,6 +193,7 @@ def run_coupled_blast_campaign(
             "q_eff_after_ah": snap_after.q_eff_ah,
             "soh_after_pct": snap_after.soh * 100.0,
             "r0_unit_1rc_ohm": r0_unit_ohm,
+            "r0_unit_1rc_after_ohm": float(bess.r0(snap_after.soh)),
             "charge_inventory_shift_ah": inv_shift_ah,
             "cum_inventory_shift_ah": cum_inventory_shift_ah,
             "q_blast": q_curr_blast,
@@ -214,7 +215,7 @@ def run_coupled_blast_campaign(
             "e_loss_dcdc_kwh": w_ldcdc,
         })
 
-        if degradable and snap_after.soh < soh_min:
+        if degradable and snap_after.soh <= soh_min:
             threshold_day = elapsed_days
             break
 
@@ -233,7 +234,7 @@ def run_coupled_blast_campaign(
         "soh_final_pct": last["soh_after_pct"],
         "delta_soh_pp": last["soh_after_pct"] - (q_init_case_ah / q_nom_ref_ah) * 100.0,
         "q_eff_final_ah": last["q_eff_after_ah"],
-        "r0_unit_1rc_final_ohm": last["r0_unit_1rc_ohm"],
+        "r0_unit_1rc_final_ohm": last["r0_unit_1rc_after_ohm"],
         "cum_charge_inventory_shift_ah": cum_inventory_shift_ah,
         "qLoss_t_final": last["qLoss_t"],
         "qLoss_EFC_final": last["qLoss_EFC"],
