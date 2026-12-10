@@ -1,0 +1,12 @@
+{
+ "version":"boa-v1","base_commit":"bbed709ae80762ac4e0c241cf90d2fa01c2451c7","algorithm":"Arora-Singh Butterfly Optimization Algorithm","article_doi":"10.1007/s00500-018-3102-4",
+ "population":4,"iterations":2,"new_pair_cap":8,"new_scenario_simulation_cap":32,"seed":2626,
+ "c":0.01,"a_schedule":[0.1,0.3],"p_global":0.8,"intensity":"I=1/(1+J), J>=0; monotone adaptation for minimization",
+ "movement":"global x+f*(r^2*g-x); local x+f*(r^2*xj-xk); normalized x in [0,1]^2",
+ "selection":"synchronous greedy replacement: feasible lower J replaces feasible parent; infeasible or blocked cannot replace feasible; no fictitious objective for blocked",
+ "boundary":"clip to [0,1] per coordinate, record clipping","local_peers":"two distinct indices excluding current index","rng":"numpy Generator PCG64, one switch draw, one scalar movement draw and, if local, two peers per particle in index order",
+ "initial_selection":"pre-CBO 9 complete feasible pairs, sorted lexicographically by (M,D), start lexicographically smallest, add farthest by minimum Euclidean distance in normalized domain; first in sorted order breaks exact ties",
+ "domain":{"M":[2,160],"D":[200,2500]},"scenarios":["S1","S2","S3","S4"],"horizon_s":5.7,
+ "comparison":"compare first four new pairs with four qLogEI and four Sobol, common nine pre-CBO observations and same constraints; BOA population is a deterministic four-point subset; single seed only",
+ "independent_reserved":"65 C, SoH 52.250 and 50 percent, 40 percent load step excluded"
+}
