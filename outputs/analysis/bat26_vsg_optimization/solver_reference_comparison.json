@@ -1,0 +1,9 @@
+{
+  "case": "S1 M=80 D=1500",
+  "interval_s": 1.5,
+  "comparison": "LSODA optimization vs RK45 refined periodic regression",
+  "vdc_max_abs_V": 3.375049686837883e-06,
+  "frequency_max_abs_Hz": 7.050360295579594e-09,
+  "vac_max_abs_V": 0.0006812030627827426,
+  "rocof_max_abs_Hz_s": 4.779104486261898e-05
+}

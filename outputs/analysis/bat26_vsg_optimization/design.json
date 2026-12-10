@@ -1,0 +1,17 @@
+{
+ "protocol_version":"1.0", "base_commit":"9fb087bee433c02f3ae9889494b41fdfe2f679aa",
+ "scenarios":[
+  {"id":"S1","temperature_C":25,"irradiance_W_m2":1000,"soc":0.6,"qeff_Ah":44.1},
+  {"id":"S2","temperature_C":25,"irradiance_W_m2":800,"soc":0.3,"qeff_Ah":35.854},
+  {"id":"S3","temperature_C":45,"irradiance_W_m2":1000,"soc":0.3,"qeff_Ah":35.854},
+  {"id":"S4","temperature_C":45,"irradiance_W_m2":800,"soc":0.6,"qeff_Ah":44.1}
+ ],
+ "m_initial":[2,20,80],"d_initial":[0,200,1500],"load_pre_W":3000,"load_post_W":3600,
+ "p_ref_W":4000,"horizon_s":5.7,"sample_step_s":0.0005,
+ "bounds":{"vdc_min_V":327.5020881285063,"vdc_max_V":357,"vdc_excursion_fraction":0.05,"vac_min_V":104.5,"vac_max_V":115.5,"soc_min":0.1,"soc_max":0.9,"soh_min":0.5,"pack_voltage_min_V":240,"pack_voltage_max_V":398.4,"pack_current_abs_A":10,"bus_current_abs_A":20,"bus_power_abs_W":5000,"modulation_max":0.95,"frequency_drop_Hz":0.5,"frequency_band_Hz":0.1,"recovery_max_s":5,"recovery_dwell_s":0.5},
+ "weights":[0.16666666666666666,0.16666666666666666,0.16666666666666666,0.16666666666666666,0.16666666666666666,0.16666666666666666],
+ "objective_scales":{"frequency_drop_Hz":0.5,"rocof_Hz_s":1.0,"vdc_event_relative":0.05,"vac_deviation_V":5.5,"recovery_s":5,"energy_Wh":2.0833333333333335},
+ "solver":{"method":"LSODA","rtol":1e-7,"atol":1e-9,"max_step_s":0.0001},
+ "design_explanation":"Fracción factorial equilibrada: cada nivel de cada factor aparece dos veces; incluye referencia previa S1 y casos con temperatura, irradiancia y envejecimiento cruzados. No estima interacciones completas.",
+ "verification_reserved":"65 C, 52.250% and 50% SoH, and 40% load step; never used for selection"
+}
