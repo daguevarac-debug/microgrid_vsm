@@ -1,0 +1,150 @@
+{
+  "criterion": "Absolute difference base/refined, exploratory tolerances; not proof of physical accuracy",
+  "comparisons": [
+    {
+      "case": "historical_25",
+      "deltas": {
+        "frequency_nadir_Hz": 5.199154884394375e-09,
+        "frequency_peak_Hz": 5.961737770121545e-10,
+        "rocof_abs_max_Hz_s": 4.3441720026904385e-05,
+        "vdc_min_V": 6.390792464117112e-07,
+        "vdc_max_V": 0.0,
+        "vac_min_V": 0.00025578313365315353,
+        "vac_max_V": 0.00014441212726978847,
+        "pack_current_abs_max_A": 0.0,
+        "bus_power_abs_max_W": 0.0,
+        "dc_balance_abs_max_W": 1.4040851814556277e-14
+      },
+      "tolerances": {
+        "frequency_nadir_Hz": 0.001,
+        "frequency_peak_Hz": 0.001,
+        "rocof_abs_max_Hz_s": 0.02,
+        "vdc_min_V": 0.1,
+        "vdc_max_V": 0.1,
+        "vac_min_V": 0.1,
+        "vac_max_V": 0.1,
+        "pack_current_abs_max_A": 0.05,
+        "bus_power_abs_max_W": 10.0,
+        "dc_balance_abs_max_W": 1e-05
+      },
+      "recovery_delta_s": 0.0,
+      "sensitivity": "PASS"
+    },
+    {
+      "case": "datasheet_consistent_25",
+      "deltas": {
+        "frequency_nadir_Hz": 5.196923780204088e-09,
+        "frequency_peak_Hz": 5.961950932942273e-10,
+        "rocof_abs_max_Hz_s": 4.342015724845272e-05,
+        "vdc_min_V": 6.446385327762982e-07,
+        "vdc_max_V": 0.0,
+        "vac_min_V": 0.00025578063534226203,
+        "vac_max_V": 0.00014441206344883994,
+        "pack_current_abs_max_A": 0.0,
+        "bus_power_abs_max_W": 0.0,
+        "dc_balance_abs_max_W": 3.390304259120319e-14
+      },
+      "tolerances": {
+        "frequency_nadir_Hz": 0.001,
+        "frequency_peak_Hz": 0.001,
+        "rocof_abs_max_Hz_s": 0.02,
+        "vdc_min_V": 0.1,
+        "vdc_max_V": 0.1,
+        "vac_min_V": 0.1,
+        "vac_max_V": 0.1,
+        "pack_current_abs_max_A": 0.05,
+        "bus_power_abs_max_W": 10.0,
+        "dc_balance_abs_max_W": 1e-05
+      },
+      "recovery_delta_s": 0.0,
+      "sensitivity": "PASS"
+    },
+    {
+      "case": "historical_45",
+      "deltas": {
+        "frequency_nadir_Hz": 4.522867413925269e-09,
+        "frequency_peak_Hz": 5.937508262832125e-10,
+        "rocof_abs_max_Hz_s": 4.312210476276057e-05,
+        "vdc_min_V": 1.3571887507168867e-06,
+        "vdc_max_V": 0.0,
+        "vac_min_V": 0.0002558463707202918,
+        "vac_max_V": 0.00014442075048748393,
+        "pack_current_abs_max_A": 1.8943113744285256e-10,
+        "bus_power_abs_max_W": 0.00022304081642232632,
+        "dc_balance_abs_max_W": 2.3459278738078836e-14
+      },
+      "tolerances": {
+        "frequency_nadir_Hz": 0.001,
+        "frequency_peak_Hz": 0.001,
+        "rocof_abs_max_Hz_s": 0.02,
+        "vdc_min_V": 0.1,
+        "vdc_max_V": 0.1,
+        "vac_min_V": 0.1,
+        "vac_max_V": 0.1,
+        "pack_current_abs_max_A": 0.05,
+        "bus_power_abs_max_W": 10.0,
+        "dc_balance_abs_max_W": 1e-05
+      },
+      "recovery_delta_s": 0.0,
+      "sensitivity": "PASS"
+    },
+    {
+      "case": "datasheet_consistent_45",
+      "deltas": {
+        "frequency_nadir_Hz": 6.293518595157366e-09,
+        "frequency_peak_Hz": 5.952998094471695e-10,
+        "rocof_abs_max_Hz_s": 4.33200938042555e-05,
+        "vdc_min_V": 9.37988426130687e-06,
+        "vdc_max_V": 0.0,
+        "vac_min_V": 0.0002557948764660978,
+        "vac_max_V": 0.00014441422227662315,
+        "pack_current_abs_max_A": 0.0,
+        "bus_power_abs_max_W": 0.0,
+        "dc_balance_abs_max_W": 1.0617673190313481e-14
+      },
+      "tolerances": {
+        "frequency_nadir_Hz": 0.001,
+        "frequency_peak_Hz": 0.001,
+        "rocof_abs_max_Hz_s": 0.02,
+        "vdc_min_V": 0.1,
+        "vdc_max_V": 0.1,
+        "vac_min_V": 0.1,
+        "vac_max_V": 0.1,
+        "pack_current_abs_max_A": 0.05,
+        "bus_power_abs_max_W": 10.0,
+        "dc_balance_abs_max_W": 1e-05
+      },
+      "recovery_delta_s": 0.0,
+      "sensitivity": "PASS"
+    },
+    {
+      "case": "datasheet_consistent_65",
+      "deltas": {
+        "frequency_nadir_Hz": 1.1839929925372417e-08,
+        "frequency_peak_Hz": 5.941771519246686e-10,
+        "rocof_abs_max_Hz_s": 4.3226477718039114e-05,
+        "vdc_min_V": 9.554793678034912e-06,
+        "vdc_max_V": 0.0,
+        "vac_min_V": 0.0002558685193889687,
+        "vac_max_V": 0.0001444219681729919,
+        "pack_current_abs_max_A": 0.0,
+        "bus_power_abs_max_W": 0.0,
+        "dc_balance_abs_max_W": 2.6182208527972262e-14
+      },
+      "tolerances": {
+        "frequency_nadir_Hz": 0.001,
+        "frequency_peak_Hz": 0.001,
+        "rocof_abs_max_Hz_s": 0.02,
+        "vdc_min_V": 0.1,
+        "vdc_max_V": 0.1,
+        "vac_min_V": 0.1,
+        "vac_max_V": 0.1,
+        "pack_current_abs_max_A": 0.05,
+        "bus_power_abs_max_W": 10.0,
+        "dc_balance_abs_max_W": 1e-05
+      },
+      "recovery_delta_s": 0.0,
+      "sensitivity": "PASS"
+    }
+  ]
+}
