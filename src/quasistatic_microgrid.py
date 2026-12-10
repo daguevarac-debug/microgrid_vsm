@@ -31,7 +31,12 @@ from config import (
     MICROGRID_PV_VMP_STC_V_DEFAULT,
     MICROGRID_PV_VOC_STC_V_DEFAULT,
 )
-from pv_model import PVArrayParams, PVArraySingleDiode, PVModuleParams
+from pv_model import (
+    PVArrayParams,
+    PVArraySingleDiode,
+    PVModuleParams,
+    build_longi_500m_datasheet_consistent_array,
+)
 
 
 @dataclass(frozen=True)
@@ -46,7 +51,8 @@ class QuasiStaticConfig:
     soc_min: float = 0.10
     soc_res: float = 0.15
     soc_max: float = 0.90
-    noct_c: float = 45.0
+    noct_c: float = 45.0  # LONGi LR7-54HJD-500M datasheet rev. BGV02 (20/08/2025): 45 +/- 2 C
+    pv_mode: str = "datasheet_consistent"
     unit_discharge_max_a: float = 10.0
     unit_charge_max_a: float = 10.0
     bus_current_max_a: float = 20.0
@@ -62,10 +68,17 @@ class QuasiStaticConfig:
             raise ValueError("soc_init must lie within [soc_res, soc_max]")
         if self.q_eff_ah <= 0 or self.q_nom_ref_ah <= 0:
             raise ValueError("capacities must be positive")
+        if self.pv_mode not in ("datasheet_consistent", "historical"):
+            raise ValueError(f"Unsupported pv_mode: {self.pv_mode!r}")
 
 
-def build_default_pv_array() -> PVArraySingleDiode:
+def build_default_pv_array(pv_mode: str = "historical") -> PVArraySingleDiode:
     """Instantiate the repository's LONGi LR7-54HJD-500M 10x1 PV array."""
+    if pv_mode == "datasheet_consistent":
+        return build_longi_500m_datasheet_consistent_array(
+            modules_in_series=MICROGRID_PV_ARRAY_SERIES_DEFAULT,
+            strings_in_parallel=MICROGRID_PV_ARRAY_PARALLEL_DEFAULT,
+        )
     module = PVModuleParams(
         voc_stc=MICROGRID_PV_VOC_STC_V_DEFAULT,
         isc_stc=MICROGRID_PV_ISC_STC_A_DEFAULT,
@@ -83,7 +96,8 @@ def build_default_pv_array() -> PVArraySingleDiode:
             module=module,
             modules_in_series=MICROGRID_PV_ARRAY_SERIES_DEFAULT,
             strings_in_parallel=MICROGRID_PV_ARRAY_PARALLEL_DEFAULT,
-        )
+        ),
+        thermal_mode="historical",
     )
 
 
@@ -213,7 +227,7 @@ def simulate_quasistatic_series(
         raise ValueError("all input series must be non-empty and have equal length")
 
     cfg = cfg or QuasiStaticConfig()
-    pv = build_default_pv_array()
+    pv = build_default_pv_array(cfg.pv_mode)
     soh_const = cfg.q_eff_ah / cfg.q_nom_ref_ah
     bess = SecondLifeBattery1RC(
         r0_nominal_ohm=cfg.r0_nominal_ohm,

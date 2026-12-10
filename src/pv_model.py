@@ -105,10 +105,13 @@ class PVArraySingleDiode:
     Eg_eV = SI_BANDGAP_EV
     Eg = Eg_eV * q
 
-    def __init__(self, params: PVArrayParams):
+    def __init__(self, params: PVArrayParams, *, thermal_mode: str = "historical"):
         if not isinstance(params, PVArrayParams):
             raise ValueError(f"params must be PVArrayParams, got {type(params).__name__}.")
+        if thermal_mode not in ("historical", "datasheet_consistent"):
+            raise ValueError(f"Unsupported thermal_mode: {thermal_mode!r}")
         self.p = params
+        self.thermal_mode = thermal_mode
 
     def _thermal_voltage(self, T_c: float) -> float:
         T_c = _finite_float("T_c", T_c)
@@ -118,9 +121,16 @@ class PVArraySingleDiode:
     def _photocurrent(self, G: float, T_c: float) -> float:
         G = _finite_float("G", G)
         T_c = _finite_float("T_c", T_c)
-        return (G / PV_STC_IRRADIANCE_W_PER_M2) * (
-            self.p.module.isc_stc + self.p.module.alpha_isc * (T_c - PV_STC_TEMP_C)
-        )
+        if G <= 0.0:
+            return 0.0
+        m = self.p.module
+        isc_t = m.isc_stc + m.alpha_isc * (T_c - PV_STC_TEMP_C)
+        if self.thermal_mode == "historical":
+            return (G / PV_STC_IRRADIANCE_W_PER_M2) * isc_t
+        io_t = self._sat_current(T_c)
+        a = m.n * m.ns_cells * self._thermal_voltage(T_c)
+        iph_1000 = isc_t * (1.0 + m.rs / m.rsh) + io_t * (np.exp((isc_t * m.rs) / max(a, PV_NUMERIC_EPS_A)) - 1.0)
+        return (G / PV_STC_IRRADIANCE_W_PER_M2) * iph_1000
 
     def _sat_current_stc_approx(self) -> float:
         m = self.p.module
@@ -129,10 +139,16 @@ class PVArraySingleDiode:
         return m.isc_stc / max(denom, PV_NUMERIC_EPS_DEN)
 
     def _sat_current(self, T_c: float) -> float:
+        m = self.p.module
+        if self.thermal_mode == "datasheet_consistent":
+            Vt = self._thermal_voltage(T_c)
+            voc_t = max(m.voc_stc + m.beta_voc * (T_c - PV_STC_TEMP_C), PV_NUMERIC_EPS_A)
+            isc_t = max(m.isc_stc + m.alpha_isc * (T_c - PV_STC_TEMP_C), 0.0)
+            denom = np.exp(voc_t / max(m.n * m.ns_cells * Vt, PV_NUMERIC_EPS_A)) - 1.0
+            return max((isc_t - voc_t / m.rsh) / max(denom, PV_NUMERIC_EPS_DEN), PV_NUMERIC_EPS_DEN)
         T_stc_k = PV_STC_TEMP_C + KELVIN_OFFSET
         T_k = T_c + KELVIN_OFFSET
         io_stc = self._sat_current_stc_approx()
-        m = self.p.module
         return io_stc * (T_k / T_stc_k) ** 3 * np.exp(
             (self.Eg / (m.n * self.k)) * (1.0 / T_stc_k - 1.0 / T_k)
         )
@@ -193,3 +209,31 @@ class PVArraySingleDiode:
         I = np.array([self.ipv_from_vpv(v, G, T_c) for v in V])
         P = V * I
         return V, I, P
+
+
+def build_longi_500m_datasheet_consistent_array(
+    *,
+    modules_in_series: int = 10,
+    strings_in_parallel: int = 1,
+) -> PVArraySingleDiode:
+    """Thermally consistent LONGi LR7-54HJD-500M array (54 series-equivalent half-cut cells)."""
+    module = PVModuleParams(
+        voc_stc=41.35,
+        isc_stc=15.30,
+        vmp_stc=34.17,
+        imp_stc=14.63,
+        ns_cells=54,
+        alpha_isc=0.00765,
+        beta_voc=-0.086835,
+        n=1.033979,
+        rs=0.183529,
+        rsh=9544.74,
+    )
+    return PVArraySingleDiode(
+        PVArrayParams(
+            module=module,
+            modules_in_series=modules_in_series,
+            strings_in_parallel=strings_in_parallel,
+        ),
+        thermal_mode="datasheet_consistent",
+    )
