@@ -85,3 +85,15 @@ Evidencias en workspace de Codex Cloud: `outputs/analysis/bat26_45_multicycle/ru
 ### Nota de nomenclatura agregada en BAT26-49 (sin alterar resultados históricos)
 
 Los valores 80/200/400/800 denominados «EFC nominal» en la tabla BAT26-45 son la **suma de excursiones fraccionales de SoC**: por jornada se obtiene Σ|ΔSoC|/2=0.8. Esta convención no equivale automáticamente a `sum(|I|Δt)/(2Q_ref)` si `Q_ref` es fija y la capacidad efectiva disminuye; el throughput en Ah de cada ciclo puede variar. Tampoco equivale al contador nativo `efc` de BLAST, que arrojó 711.452 tras 1000 jornadas. BAT26-49 exige conservar las tres etiquetas separadas y evitar comparaciones físicas o económicas entre contadores heterogéneos. **Se conservan las tablas, el ejecutor y las curvas originales por trazabilidad; no se recalculan resultados.**
+
+### Saneamiento de métricas EFC (BAT26-56, Etapa 1)
+
+En `src/validation/run_bat26_45_multicycle.py` se incorporan indicadores inequívocos manteniendo los campos históricos por compatibilidad (`nominal_efc_from_soc` queda **deprecado** como alias histórico de `efc_eff`):
+
+- `throughput_abs_ah` ($A_{\text{abs}} = \int |i|\,dt/3600$, en Ah).
+- `efc_eff` ($\sum |\Delta\text{SoC}|/2$, normalizado a $Q_{\text{eff}}(t)$ variable; `800,0` a los 1000 días).
+- `efc_ini_44_1ah` ($A_{\text{abs}}/(2 \cdot 44{,}1\;\text{Ah})$, normalizado a la capacidad inicial del caso; `≈ 711,452` a los 1000 días).
+- `efc_nom_66ah` ($A_{\text{abs}}/(2 \cdot 66{,}0\;\text{Ah})$, normalizado a la capacidad nominal nueva de unidad 2p; `≈ 475,38` a los 1000 días para $A_{\text{abs}} \approx 62\,750{,}07\;\text{Ah}$).
+- `efc_blast_internal` (contador interno `stressors['efc']` de BLAST-Lite; `≈ 711,452` a los 1000 días).
+
+Asimismo, se documenta explícitamente que la tasa sintética inicial de `0,5 C` sobre `44,1 Ah` implica una corriente de **`22,05 A`** por unidad `2p`, valor superior al límite hipotético de **`10 A`** por unidad `2p` adoptado posteriormente en la interfaz algebraica banco–bus DC (`BAT26-55`).

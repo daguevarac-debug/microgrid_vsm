@@ -89,19 +89,55 @@ def _verify_original_blast():
     return Battery, observed
 
 
+def compute_daily_2p_current_a(q_effective_ah: float, c_rate: float = C_RATE) -> float:
+    """Equivalent 2p-unit current magnitude [A] for a given C-rate and effective capacity."""
+    if q_effective_ah <= 0 or c_rate < 0:
+        raise ValueError("q_effective_ah must be > 0 and c_rate >= 0")
+    return float(c_rate * q_effective_ah)
+
+
+def compute_efc_metrics(
+    *,
+    cycle: int,
+    cumulative_ah: float,
+    efc_blast: float,
+    nominal_ref_ah: float = NOMINAL_AH,
+    initial_case_ah: float = INITIAL_CASE_AH,
+) -> dict[str, float]:
+    """Compute unambiguous Ah-throughput and EFC indicators from physical definitions."""
+    if cycle < 0 or cumulative_ah < 0 or efc_blast < 0:
+        raise ValueError("cycle, cumulative_ah, and efc_blast must be non-negative")
+    return {
+        "throughput_abs_ah": float(cumulative_ah),
+        "efc_eff": float(cycle) * 0.8,
+        "efc_ini_44_1ah": float(cumulative_ah) / (2.0 * initial_case_ah),
+        "efc_nom_66ah": float(cumulative_ah) / (2.0 * nominal_ref_ah),
+        "efc_blast_internal": float(efc_blast),
+    }
+
+
 def _record(cycle: int, cycling, calendar, *, q0_cycling: float,
             q0_calendar: float, cumulative_ah: float) -> dict:
     q_cycle = float(cycling.outputs["q"][-1])
     q_rest = float(calendar.outputs["q"][-1])
+    efc_blast_val = float(cycling.stressors["efc"][-1])
     snap_cycle = CapacitySnapshot(NOMINAL_AH, INITIAL_CASE_AH, q_cycle / q0_cycling)
     snap_rest = CapacitySnapshot(NOMINAL_AH, INITIAL_CASE_AH, q_rest / q0_calendar)
+    metrics = compute_efc_metrics(
+        cycle=cycle,
+        cumulative_ah=cumulative_ah,
+        efc_blast=efc_blast_val,
+    )
     return {
         "cycles": cycle,
         "elapsed_days": float(cycle),
-        "nominal_efc_from_soc": cycle * 0.8,
-        "efc_blast": float(cycling.stressors["efc"][-1]),
-        "efc_from_case_throughput": cumulative_ah / (2.0 * INITIAL_CASE_AH),
-        "synthetic_throughput_ah": cumulative_ah,
+        # Deprecated historical alias for efc_eff (sum|DeltaSoC|/2 on variable Q_eff);
+        # preserved for backward compatibility with BAT26-45/BAT26-50 artifacts.
+        "nominal_efc_from_soc": metrics["efc_eff"],
+        "efc_blast": metrics["efc_blast_internal"],
+        "efc_from_case_throughput": metrics["efc_ini_44_1ah"],
+        "synthetic_throughput_ah": metrics["throughput_abs_ah"],
+        **metrics,
         "q_blast_cycling": q_cycle,
         "q_blast_calendar": q_rest,
         "soh_cycling": snap_cycle.soh,
@@ -163,7 +199,7 @@ def _plots(out: Path, rows: list[dict]) -> list[str]:
             ax.set_ylim(lower, upper)
         else:
             ax.set_ylim(0.0, 100.0)
-        ax.set_xlabel("Ciclos diarios completos (0.8 EFC nominales/ciclo)")
+        ax.set_xlabel("Ciclos diarios completos (0.8 EFC_eff/ciclo; excursión SoC)")
         ax.set_ylabel("SoH del caso de tesis (%)")
         ax.set_title("Nissan Leaf segunda vida — BLAST-Lite original; 25 °C")
         ax.grid(alpha=0.25)
@@ -330,13 +366,16 @@ def main() -> int:
             "cell_temperature_c_synthetic": TEMPERATURE_C,
             "soc_path_per_day": list(KEY_SOC) + [0.5],
             "rate_c_relative_to_start_day_capacity": C_RATE,
+            "initial_2p_current_a": compute_daily_2p_current_a(INITIAL_CASE_AH, C_RATE),
+            "pack_bus_hypothetical_2p_limit_a": 10.0,
             "active_hours_per_day": 3.2,
             "rest_hours_per_day": 20.8,
             "cycles_per_day": 1,
-            "nominal_efc_per_cycle": 0.8,
+            "efc_eff_per_cycle": 0.8,
+            "nominal_efc_per_cycle_deprecated": 0.8,
             "calendar_baseline": "SoC=0.5, 25C, matching time grid and daily windows",
             "blast_stressors": "SoC and temperature; current not fed to native BLAST",
-            "interpretation": "Qeff=44.1Ah*(q/q0). BLAST qNew*66Ah is NOT initial thesis capacity.",
+            "interpretation": "Qeff=44.1Ah*(q/q0). BLAST qNew*66Ah is NOT initial thesis capacity. nominal_efc_from_soc is deprecated (equals efc_eff, NOT 66Ah EFC).",
         },
         "requested_cycles": args.cycles,
         "completed_cycles": rows[-1]["cycles"],
@@ -350,7 +389,9 @@ def main() -> int:
         "figures": figures,
         "caveats": [
             "Calendar comparator vs cycling mixes differences in SoC stress and cycling; not a pure mechanistic decomposition.",
-            "BLAST EFC depends on starting q and may differ from 0.8 per daily cycle.",
+            "BLAST EFC depends on starting q and may differ from 0.8 EFC_eff per daily cycle.",
+            "Legacy field nominal_efc_from_soc is deprecated: it counts sum(|DeltaSoC|)/2 (efc_eff), not 66 Ah nominal cycles.",
+            "Initial 0.5C synthetic rate implies 22.05 A per 2p unit, exceeding the 10 A hypothetical limit of the pack-bus DC interface.",
             "One-day window size affects original BLAST evolution; sensitivity is diagnostic only.",
             "Fixed SoC limits imply declining Ah throughput as capacity fades.",
             "T=25C and current are synthetic, not measured 2p/pack operation.",
