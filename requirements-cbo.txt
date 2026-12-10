@@ -1,0 +1,4 @@
+# CPU torch wheel: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+# Install this file after torch; the exact runtime versions are recorded per campaign.
+botorch==0.15.1
+gpytorch==1.14

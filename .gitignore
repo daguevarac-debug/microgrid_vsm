@@ -33,3 +33,6 @@ outputs/validation/braco_fig5b_sl_*/aligned_curves.csv
 # Downloaded IEEE European LV benchmark and generated study outputs
 data/ieee_europe_lv_906/
 outputs/analysis/ieee_europe_lv_906/
+
+.venv-cbo/
+cbo_install.log

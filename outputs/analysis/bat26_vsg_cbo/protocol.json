@@ -1,0 +1,9 @@
+{
+ "version":"cbo-v1", "base_commit":"605df3eaa1c786c3590d586a43bca994f5ead289", "initial_dataset":"outputs/analysis/bat26_vsg_optimization/cases", "design":"outputs/analysis/bat26_vsg_optimization/design.json",
+ "domain":{"M":[2,160],"D":[200,2500],"Sbase_W":3000,"fbase_Hz":60,"rationale":"Finite exploratory neighborhood containing all 9 complete historic pairs and extending previous upper bounds by 33% and 25%; not hardware-certified or physically unique. D=0 blocked initializers excluded from training and domain, not classified infeasible."},
+ "budget":{"absolute_new_pair_cap":12,"planned_cbo_pairs":4,"planned_sobol_pairs":4,"max_scenario_simulations":48,"horizon_s":5.7},
+ "acquisition":{"type":"qLogExpectedImprovement","q":1,"mc_samples":128,"candidate_sobol_pool":2048,"seed":3626,"constraints":"five independent GP models for worst normalized AC, DC, BESS, frequency and modulation margins, positive feasible; no fabricated labels for blocked numerical solve or saturation"},
+ "comparison":{"sobol_seed":9626,"budget_pairs":4,"same_initial_data":true,"single_run_only":true},
+ "reserved_cases":"65 C, 52.250 and 50 percent SoH, 40 percent load step: excluded from training and selection",
+ "limits_warning":"Bounds are methodological proposals, not physical/experimental stability guarantees. tau=M/D is the uncoupled first-order time scale; full switched plant needs separate validation."
+}

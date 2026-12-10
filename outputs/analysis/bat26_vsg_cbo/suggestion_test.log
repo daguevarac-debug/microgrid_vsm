@@ -1,0 +1,35 @@
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0607]), mean = tensor([1.7270e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0879]), mean = tensor([-7.7099e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0353]), mean = tensor([1.2336e-14])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.]), mean = tensor([0.])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0607]), mean = tensor([7.4015e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0016]), mean = tensor([7.7099e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+{
+  "M": 109.97872732952237,
+  "D": 1842.7441293373704,
+  "predicted_objective_mean": 0.6619212692313441,
+  "predicted_objective_std": 1.0522627756479017,
+  "predicted_margins_mean": {
+    "ac": 0.013645487474773605,
+    "dc": 0.3306018040185823,
+    "bess": 0.08648484848484839,
+    "frequency": 0.9827852491717215,
+    "modulation": 0.039872835386951216
+  },
+  "predicted_margins_std": {
+    "ac": 1.2042739362460357e-06,
+    "dc": 5.806673804161631e-07,
+    "bess": 5.401745285969404e-07,
+    "frequency": 0.04192937495758157,
+    "modulation": 5.437498025177095e-07
+  },
+  "independence_feasibility_probability": 1.0,
+  "log_acquisition": -1.3289005079335157,
+  "candidate_pool_seed": 3626
+}
