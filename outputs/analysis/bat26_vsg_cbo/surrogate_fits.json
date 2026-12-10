@@ -1,0 +1,402 @@
+[
+  {
+    "iteration": 1,
+    "training_pairs": 9,
+    "offset": [
+      -1.039328147036368,
+      0.01358282020731074,
+      0.33057587352981926,
+      0.08648484848484839,
+      0.9674860351747677,
+      0.03987407806167025
+    ],
+    "scale": [
+      1.2129972698411022,
+      0.001,
+      0.001,
+      0.001,
+      0.04962767389079445,
+      0.001
+    ],
+    "models": [
+      {
+        "mean_module.raw_constant": 0.018490648778272226,
+        "covar_module.raw_lengthscale": [
+          [
+            0.053671972409795925,
+            1.1529350760063042
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.44363148388943907,
+        "covar_module.raw_lengthscale": [
+          [
+            1.0327492063556032,
+            1.8524800926113862
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.6761778945407897,
+        "covar_module.raw_lengthscale": [
+          [
+            46.52369425811743,
+            2.694074154129754
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.0,
+        "covar_module.raw_lengthscale": [
+          [
+            19.449593491032722,
+            19.37152582149505
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.010530533805848842,
+        "covar_module.raw_lengthscale": [
+          [
+            0.05671487834081508,
+            0.5595916449423393
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.21454047124541292,
+        "covar_module.raw_lengthscale": [
+          [
+            20.108339910865887,
+            15.371227068965373
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "training_pairs": 10,
+    "offset": [
+      -0.9668737803807614,
+      0.013588362920792851,
+      0.33057833562083105,
+      0.08648484848484839,
+      0.9702935673286206,
+      0.03987395952749956
+    ],
+    "scale": [
+      1.1710989950490762,
+      0.001,
+      0.001,
+      0.001,
+      0.04782839685149601,
+      0.001
+    ],
+    "models": [
+      {
+        "mean_module.raw_constant": 0.00880640964878449,
+        "covar_module.raw_lengthscale": [
+          [
+            0.06168695777435194,
+            1.1068028877172986
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.23055469018748037,
+        "covar_module.raw_lengthscale": [
+          [
+            1.040346580203053,
+            0.9216000289513923
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.6802872867729074,
+        "covar_module.raw_lengthscale": [
+          [
+            46.133051723647625,
+            2.7003381267251854
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.0,
+        "covar_module.raw_lengthscale": [
+          [
+            19.558334600183464,
+            19.442433826271035
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.027725311557478205,
+        "covar_module.raw_lengthscale": [
+          [
+            0.06481547148001601,
+            0.5384257037477842
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.21394327583373388,
+        "covar_module.raw_lengthscale": [
+          [
+            20.254182690663455,
+            15.46650305174658
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "training_pairs": 11,
+    "offset": [
+      -0.9251618386664444,
+      0.013582101426913394,
+      0.3305760876944666,
+      0.08648484848484839,
+      0.9714975742462144,
+      0.03987402529251783
+    ],
+    "scale": [
+      1.1243630936920044,
+      0.001,
+      0.001,
+      0.001,
+      0.04576125300869072,
+      0.001
+    ],
+    "models": [
+      {
+        "mean_module.raw_constant": -0.028631526798905363,
+        "covar_module.raw_lengthscale": [
+          [
+            0.06636374894598152,
+            1.0568676820716456
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.25136521191115097,
+        "covar_module.raw_lengthscale": [
+          [
+            1.0286950391200904,
+            0.5192451930514925
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.5557960012728959,
+        "covar_module.raw_lengthscale": [
+          [
+            101.5733367159258,
+            0.6669269954855676
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.0,
+        "covar_module.raw_lengthscale": [
+          [
+            19.712174388538845,
+            19.417889464538046
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.06971487207460995,
+        "covar_module.raw_lengthscale": [
+          [
+            0.06784672563513783,
+            0.5159155275158893
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.28071848884334244,
+        "covar_module.raw_lengthscale": [
+          [
+            19.734834792157116,
+            14.720620531737959
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      }
+    ]
+  },
+  {
+    "iteration": 4,
+    "training_pairs": 12,
+    "offset": [
+      -0.8755929120290648,
+      0.013583108369149699,
+      0.3305766879993394,
+      0.08648484848484839,
+      0.9733982014452849,
+      0.03987400382846662
+    ],
+    "scale": [
+      1.0889769813697021,
+      0.001,
+      0.001,
+      0.001,
+      0.044264215890829156,
+      0.001
+    ],
+    "models": [
+      {
+        "mean_module.raw_constant": -0.07273204998572257,
+        "covar_module.raw_lengthscale": [
+          [
+            0.07277731482549675,
+            1.0171962968618624
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.004318940920009889,
+        "covar_module.raw_lengthscale": [
+          [
+            0.9510097550233598,
+            0.47432731860724336
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.24085867720801674,
+        "covar_module.raw_lengthscale": [
+          [
+            129.98254642372805,
+            0.4497780318192629
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.0,
+        "covar_module.raw_lengthscale": [
+          [
+            20.03282367483191,
+            20.413845328961784
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": -0.1026591648783411,
+        "covar_module.raw_lengthscale": [
+          [
+            0.07178721667895595,
+            0.5055872177312253
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      },
+      {
+        "mean_module.raw_constant": 0.4340094880113498,
+        "covar_module.raw_lengthscale": [
+          [
+            22.206811987815716,
+            11.977475750603496
+          ]
+        ],
+        "covar_module.lengthscale_prior._transformed_loc": 1.7607871526530678,
+        "covar_module.lengthscale_prior._transformed_scale": 1.7320508075688772,
+        "covar_module.raw_lengthscale_constraint.lower_bound": 0.025,
+        "covar_module.raw_lengthscale_constraint.upper_bound": Infinity
+      }
+    ]
+  }
+]

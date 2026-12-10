@@ -1,0 +1,76 @@
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0607]), mean = tensor([1.7270e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0879]), mean = tensor([-7.7099e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0353]), mean = tensor([1.2336e-14])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.]), mean = tensor([0.])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0607]), mean = tensor([7.4015e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0016]), mean = tensor([7.7099e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0541]), mean = tensor([1.8874e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0847]), mean = tensor([-1.2115e-15])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0342]), mean = tensor([2.2204e-14])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.]), mean = tensor([0.])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0541]), mean = tensor([-9.6589e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0016]), mean = tensor([0.])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0488]), mean = tensor([1.4130e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0830]), mean = tensor([-1.7335e-15])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0333]), mean = tensor([5.0465e-15])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.]), mean = tensor([0.])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0488]), mean = tensor([-4.0372e-17])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0015]), mean = tensor([3.1540e-15])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0445]), mean = tensor([1.8504e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0792]), mean = tensor([-2.7443e-15])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0318]), mean = tensor([-5.0885e-14])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.]), mean = tensor([0.])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0445]), mean = tensor([1.8504e-17])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0014]), mean = tensor([0.])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0408]), mean = tensor([1.0248e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0777]), mean = tensor([-8.0064e-16])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0313]), mean = tensor([8.5402e-15])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.]), mean = tensor([0.])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([1.0408]), mean = tensor([1.0248e-15])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+/workspace/microgrid_vsm/.venv-cbo/lib/python3.12/site-packages/botorch/models/utils/assorted.py:273: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.0014]), mean = tensor([-1.0675e-15])).Please consider scaling the input to zero mean and unit variance.
+  check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+[
+  {
+    "method": "cbo",
+    "initial_best": 0.3084486904882799,
+    "completed": 4,
+    "best_observed": 0.3084486904882799,
+    "single_seed_caution": true
+  },
+  {
+    "method": "sobol",
+    "initial_best": 0.3084486904882799,
+    "completed": 4,
+    "best_observed": 0.3064337636083077,
+    "single_seed_caution": true
+  }
+]

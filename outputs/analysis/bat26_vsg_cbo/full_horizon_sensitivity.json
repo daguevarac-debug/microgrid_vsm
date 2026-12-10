@@ -48,5 +48,30 @@
       "pack_current_max_abs_A": 0.05
     },
     "status": "PASS"
+  },
+  {
+    "label": "sobol_best_new",
+    "M": 126.40064163692296,
+    "D": 629.0326974354684,
+    "scenario": "S1",
+    "base_npz": "/workspace/microgrid_vsm/outputs/analysis/bat26_vsg_cbo/evaluations/d6c458b8306a13242463ba12c6c3647af8cbf96629acd5a0950db643863d6755.npz",
+    "refined_status": "FEASIBLE",
+    "horizon_complete": true,
+    "cache_key": "fc29efc41a8cd9e2daf7107c0e456089c22dffaa73ed5b297987adcc03f093ee",
+    "delta": {
+      "vdc_max_abs_V": 3.685036574552214e-06,
+      "frequency_max_abs_Hz": 6.053198831068585e-09,
+      "vac_max_abs_V": 0.0007558878958064952,
+      "rocof_max_abs_Hz_s": 3.178747004389457e-05,
+      "pack_current_max_abs_A": 1.8173112330543972e-06
+    },
+    "tolerances": {
+      "vdc_max_abs_V": 0.1,
+      "frequency_max_abs_Hz": 0.001,
+      "vac_max_abs_V": 0.1,
+      "rocof_max_abs_Hz_s": 0.02,
+      "pack_current_max_abs_A": 0.05
+    },
+    "status": "PASS"
   }
 ]
