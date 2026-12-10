@@ -1,0 +1,24 @@
+{"tag": "S1_M2_D1500", "status": "FEASIBLE", "elapsed_s": 96.08965563774109, "objective": 2.5295925154801218, "failed": []}
+{"tag": "S1_M2_D200", "status": "FEASIBLE", "elapsed_s": 97.80697464942932, "objective": 3.8134498632698324, "failed": []}
+{"tag": "S1_M20_D200", "status": "FEASIBLE", "elapsed_s": 96.56801795959473, "objective": 0.6622035980450905, "failed": []}
+{"tag": "S1_M20_D1500", "status": "FEASIBLE", "elapsed_s": 99.67828965187073, "objective": 0.6131696190299996, "failed": []}
+CACHE S1_M80_D1500 FEASIBLE
+{"tag": "S1_M80_D200", "status": "FEASIBLE", "elapsed_s": 97.78998184204102, "objective": 0.3462072293849181, "failed": []}
+{"tag": "S2_M2_D200", "status": "FEASIBLE", "elapsed_s": 97.88395190238953, "objective": 3.8970228960075555, "failed": []}
+{"tag": "S2_M2_D1500", "status": "FEASIBLE", "elapsed_s": 99.25955033302307, "objective": 2.533386872437489, "failed": []}
+{"tag": "S2_M20_D200", "status": "FEASIBLE", "elapsed_s": 103.27193260192871, "objective": 0.6471747643865727, "failed": []}
+{"tag": "S2_M20_D1500", "status": "FEASIBLE", "elapsed_s": 98.14541983604431, "objective": 0.597160786870972, "failed": []}
+{"tag": "S2_M80_D200", "status": "FEASIBLE", "elapsed_s": 99.80287718772888, "objective": 0.321911770406771, "failed": []}
+{"tag": "S2_M80_D1500", "status": "FEASIBLE", "elapsed_s": 97.88750195503235, "objective": 0.3185012052240532, "failed": []}
+{"tag": "S3_M2_D200", "status": "FEASIBLE", "elapsed_s": 97.29073572158813, "objective": 3.5772529327940146, "failed": []}
+{"tag": "S3_M2_D1500", "status": "FEASIBLE", "elapsed_s": 101.42176342010498, "objective": 2.447594895024283, "failed": []}
+{"tag": "S3_M20_D200", "status": "FEASIBLE", "elapsed_s": 104.49590873718262, "objective": 0.6182388179817951, "failed": []}
+{"tag": "S3_M20_D1500", "status": "FEASIBLE", "elapsed_s": 97.75266242027283, "objective": 0.5711051290452432, "failed": []}
+{"tag": "S3_M80_D200", "status": "FEASIBLE", "elapsed_s": 98.19299292564392, "objective": 0.3203051118398756, "failed": []}
+{"tag": "S3_M80_D1500", "status": "FEASIBLE", "elapsed_s": 102.1774754524231, "objective": 0.3171067307177337, "failed": []}
+{"tag": "S4_M2_D200", "status": "FEASIBLE", "elapsed_s": 100.42778658866882, "objective": 3.7007485781412606, "failed": []}
+{"tag": "S4_M2_D1500", "status": "FEASIBLE", "elapsed_s": 101.79152178764343, "objective": 2.4683857326614205, "failed": []}
+{"tag": "S4_M20_D200", "status": "FEASIBLE", "elapsed_s": 100.34222221374512, "objective": 0.6134584199405103, "failed": []}
+{"tag": "S4_M20_D1500", "status": "FEASIBLE", "elapsed_s": 97.60389161109924, "objective": 0.5650614736001626, "failed": []}
+{"tag": "S4_M80_D200", "status": "FEASIBLE", "elapsed_s": 101.83810496330261, "objective": 0.30347400341983305, "failed": []}
+{"tag": "S4_M80_D1500", "status": "FEASIBLE", "elapsed_s": 100.08225584030151, "objective": 0.3001843248713516, "failed": []}

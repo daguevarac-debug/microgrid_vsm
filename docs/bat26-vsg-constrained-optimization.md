@@ -27,10 +27,32 @@ La función minimax es `min_(M,D) max_s (1/6) Σ_j j_(s,j)` sobre los seis compo
 
 Se imponen Vdc≥327,502 V, Vdc≤357 V, excursión relativa ≤5 %, Vac 104,5–115,5 V, SoC 0,1–0,9, SoH≥0,5, |I pack|≤10 A, |I bus|≤20 A, |P bus|≤5 kW, modulación ≤0,95, límite de tensión del pack y ausencia de saturación; caída de frecuencia ≤0,5 Hz y entrada en 60±0,1 Hz antes de 5 s con permanencia 0,5 s. Las restricciones de Vdc y Vac son **criterios de diseño**, no normas ni protecciones físicas certificadas. Las capacidades del DC/DC son hipotéticas. Evaluación sobre muestras cada 0,5 ms: los extremos entre muestras permanecen inciertos. Se requiere finalización efectiva de los 5,7 s, no solo `solver.success`; un evento a 201 V es diagnóstico, no UVLO de 200 V. Se registran fallos por criterio y casos bloqueados.
 
-Malla inicial `M=[2,20,80]`, `D=[0,200,1500]`. Cualquier refinamiento posterior debe contener a lo sumo 3×3 puntos y conservar esta malla. Una ampliación de dominio ante una solución en la frontera debe documentar límites y motivación antes de ejecutarse. Ninguna condición se relaja para obtener factibilidad. El punto seleccionado será el mejor de las evaluaciones realizadas, no un óptimo global demostrado.
+Malla inicial `M=[2,20,80]` W·s²/rad, `D=[0,200,1500]` W·s/rad, deducidas de la ecuación con potencia en W y ω en rad/s. Cualquier refinamiento posterior debe contener a lo sumo 3×3 puntos y conservar esta malla. Una ampliación de dominio ante una solución en la frontera debe documentar límites y motivación antes de ejecutarse. Ninguna condición se relaja para obtener factibilidad. El punto seleccionado será el mejor de las evaluaciones realizadas, no un óptimo global demostrado.
 
 ## Costo, precisión y trazabilidad
 
 El ejecutor `src/validation/run_bat26_vsg_optimization.py` guarda resultados por combinación como JSON y series comprimidas NPZ, con identificador de versión del protocolo y hash de código/configuración; vuelve a usar una corrida completa solo si coincide ese hash. LSODA, `rtol=1e-7`, `atol=1e-9`, paso máximo 1e-4 s y 5,7 s; comandos, versión de Python/SciPy/NumPy y tiempos quedan en JSON/logs. El muestreo es 0,5 ms. S1/M80/D1500 completó en 119,30 s con 442110 evaluaciones RHS (costo variable según máquina y carga). Contra el RK45 refinado de la regresión anterior, los primeros 1,5 s tienen diferencias máximas 3,38e-6 V en Vdc, 7,06e-9 Hz de frecuencia, 0,000682 V de Vac y 4,78e-5 Hz/s de RoCoF: contraste de un caso, no certificación de toda la malla.
 
 La exploración de las 36 inicializaciones encontró 24 `INITIAL_PASS` y 12 `BLOCKED_ROOT`, todas con D=0; el solver alcanzó el límite superior de frecuencia sin cumplir la tolerancia. No se infiere que esos puntos sean físicamente imposibles. Las pruebas de contratos, horizonte incompleto, snapshot, FV y mapa periódico dieron 13 PASS (`tests.log`).
+
+El hash de caché cubre el archivo del ejecutor y `design.json`; se conserva además el commit base indicado en el protocolo. Esta caché supone que los módulos importados permanecen iguales a la base: si se modifica la planta, el control, el inicializador o una dependencia, se debe invalidar la caché y repetir las corridas. El muestreo y los límites definidos no establecen la factibilidad entre muestras ni la validez física de los parámetros.
+
+## Resultados de la malla inicial y ampliación en curso
+
+La malla completa contiene seis candidatos factibles en los cuatro escenarios y tres candidatos `BLOCKED_ROOT` con D=0. El objetivo robusto de pesos iguales y su peor caso son:
+
+| M | D | Estado | Objetivo minimax | Peor escenario |
+|---:|---:|---|---:|---|
+| 2 | 0 | BLOCKED_ROOT | — | — |
+| 2 | 200 | FEASIBLE | 3,897023 | S2 |
+| 2 | 1500 | FEASIBLE | 2,533387 | S2 |
+| 20 | 0 | BLOCKED_ROOT | — | — |
+| 20 | 200 | FEASIBLE | 0,662204 | S1 |
+| 20 | 1500 | FEASIBLE | 0,613170 | S1 |
+| 80 | 0 | BLOCKED_ROOT | — | — |
+| 80 | 200 | FEASIBLE | 0,346207 | S1 |
+| 80 | 1500 | FEASIBLE | 0,342870 | S1 |
+
+La referencia M80/D1500 ocupa la frontera superior inicial de ambos parámetros y es la mejor entre los seis candidatos factibles. El escenario S1 referencia obtiene 0,584836 Wh de intercambio total y 0,206561 Wh de intercambio incremental de pack en los primeros 1,5 s; la diferencia no es ahorro ni vida útil. El mayor RoCoF para M2/D200 entre los casos es 21,948 Hz/s y se penaliza mediante el objetivo, sin introducir un límite nuevo no predefinido. Los cuatro esquemas de pesos iniciales eligen M80/D1500 dentro de esta malla; esto no garantiza robustez a todos los pesos. La lista de Pareto en JSON usa máximos por componente entre escenarios y puede contener diferencias numéricamente muy pequeñas, que no justifican por sí solas superioridad física.
+
+Se autorizó por protocolo una ampliación local **2×2**: M=[80,120], D=[1500,2000], incluyendo el punto original reutilizado y tres nuevos. +50 % en M y +33,3 % en D son extensiones exploratorias, no nuevas capacidades físicas certificadas. La especificación se registró antes de ejecutarla en `refinement_01.json`; no cambia escenarios, pesos ni restricciones. Es una búsqueda local finita, y un resultado en la frontera ampliada tampoco demostraría óptimo global. Los casos independientes de verificación permanecen reservados.

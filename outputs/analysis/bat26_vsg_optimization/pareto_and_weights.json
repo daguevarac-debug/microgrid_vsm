@@ -1,0 +1,111 @@
+{
+  "pareto_definition": "Non-dominated component-wise maxima across design scenarios, among evaluated feasible points only",
+  "pareto": [
+    {
+      "M": 2,
+      "D": 1500,
+      "max_by_metric": {
+        "frequency": 0.05640135190216711,
+        "rocof": 13.875853495793912,
+        "dc": 0.1815119071690278,
+        "ac": 0.9863381848173483,
+        "recovery": 0.0,
+        "energy_total": 0.2807216373155779
+      }
+    },
+    {
+      "M": 20,
+      "D": 1500,
+      "max_by_metric": {
+        "frequency": 0.018090173473169102,
+        "rocof": 2.2967725642648276,
+        "dc": 0.1815209907785683,
+        "ac": 0.9863639417899399,
+        "recovery": 0.0,
+        "energy_total": 0.28072160684942865
+      }
+    },
+    {
+      "M": 80,
+      "D": 200,
+      "max_by_metric": {
+        "frequency": 0.006906886380093624,
+        "rocof": 0.6562218825248267,
+        "dc": 0.1815110553489718,
+        "ac": 0.9865455623483605,
+        "recovery": 0.0,
+        "energy_total": 0.28078693787857517
+      }
+    },
+    {
+      "M": 80,
+      "D": 1500,
+      "max_by_metric": {
+        "frequency": 0.006018907784294925,
+        "rocof": 0.6368778006572265,
+        "dc": 0.1815268641964685,
+        "ac": 0.9863666241172226,
+        "recovery": 0.0,
+        "energy_total": 0.28072151415589597
+      }
+    }
+  ],
+  "weight_sensitivity": [
+    {
+      "weights": "equal",
+      "vector": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "best_M": 80,
+      "best_D": 1500,
+      "worst_weighted_objective": 0.34287013044942977
+    },
+    {
+      "weights": "frequency_emphasis",
+      "vector": [
+        0.5,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "best_M": 80,
+      "best_D": 1500,
+      "worst_weighted_objective": 0.20799679269318475
+    },
+    {
+      "weights": "voltage_emphasis",
+      "vector": [
+        0.1,
+        0.1,
+        0.3,
+        0.3,
+        0.1,
+        0.1
+      ],
+      "best_M": 80,
+      "best_D": 1500,
+      "worst_weighted_objective": 0.43611588918762156
+    },
+    {
+      "weights": "energy_emphasis",
+      "vector": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.5
+      ],
+      "best_M": 80,
+      "best_D": 1500,
+      "worst_weighted_objective": 0.3180106839320163
+    }
+  ]
+}

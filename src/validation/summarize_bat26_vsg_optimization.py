@@ -32,6 +32,8 @@ points=list(itertools.product(C['m_initial'],C['d_initial']))
 for file in sorted(D.glob('refinement_*.json')):
  r=json.loads(file.read_text());points.extend((float(m),float(d)) for m,d in r['points'])
 points=list(dict.fromkeys(points));rows,by=summarize(points,'evaluated')
+for row in rows:
+ row['stage']='initial_grid' if row['M'] in C['m_initial'] and row['D'] in C['d_initial'] else 'local_refinement'
 fields=list(dict.fromkeys(k for x in rows for k in x))
 with (D/'candidate_summary.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
@@ -75,3 +77,7 @@ for m,d in points:
   for name,margin in sorted(slack.items(),key=lambda x:x[1]):active.append({'scenario':s,'M':m,'D':d,'constraint':name,'normalized_slack':margin,'status':case['status']})
 with (D/'constraint_slacks.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=['scenario','M','D','constraint','normalized_slack','status'],lineterminator='\n');w.writeheader();w.writerows(active)
+
+valid=[r for r in rows if r['status']=='FEASIBLE']
+if valid:
+ fig,ax=plt.subplots(figsize=(7,4)); vals=[r['objective'] for r in valid];ax.scatter(range(1,len(vals)+1),vals,label='candidato factible');ax.step(range(1,len(vals)+1),np.minimum.accumulate(vals),where='post',label='mejor acumulado');ax.set_xlabel('Orden de puntos en protocolo');ax.set_ylabel('Objetivo minimax');ax.grid(alpha=.3);ax.legend();fig.tight_layout();fig.savefig(D/'search_evolution.svg'); p=D/'search_evolution.svg';p.write_text('\n'.join(x.rstrip() for x in p.read_text().splitlines())+'\n')
