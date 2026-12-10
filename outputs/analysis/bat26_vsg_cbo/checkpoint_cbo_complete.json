@@ -1,0 +1,489 @@
+{
+  "fingerprint": "e35260f0b09ac48d47dddef617595feb6f0eb50810269db93ab4b2cd1164ad10",
+  "initial": [
+    {
+      "M": 2.0,
+      "D": 200.0,
+      "objective": 3.8970228960075555,
+      "margins": [
+        0.01348922304317894,
+        0.33052883249828324,
+        0.08648484848484839,
+        0.8345993096866522,
+        0.039876096716618736
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        3.8134498632698324,
+        3.8970228960075555,
+        3.5772529327940146,
+        3.7007485781412606
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 2.0,
+      "D": 1500.0,
+      "objective": 2.533386872437489,
+      "margins": [
+        0.013661815182651728,
+        0.33059850083824427,
+        0.08648484848484839,
+        0.9435986480978329,
+        0.03987359908633725
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        2.5295925154801218,
+        2.533386872437489,
+        2.447594895024283,
+        2.4683857326614205
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 20.0,
+      "D": 200.0,
+      "objective": 0.6622035980450905,
+      "margins": [
+        0.013457189486519961,
+        0.33052883249848386,
+        0.08648484848484839,
+        0.9742466562639436,
+        0.039875437014327275
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.6622035980450905,
+        0.6471747643865727,
+        0.6182388179817951,
+        0.6134584199405103
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 20.0,
+      "D": 1500.0,
+      "objective": 0.6131696190299996,
+      "margins": [
+        0.013636058210060108,
+        0.33059850083824427,
+        0.08648484848484839,
+        0.9819098265268309,
+        0.0398729977155966
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.6131696190299996,
+        0.597160786870972,
+        0.5711051290452432,
+        0.5650614736001626
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 80.0,
+      "D": 200.0,
+      "objective": 0.3462072293849181,
+      "margins": [
+        0.01345443765163943,
+        0.33052883249829995,
+        0.08648484848484839,
+        0.9930931136199064,
+        0.03987695405850611
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.3462072293849181,
+        0.321911770406771,
+        0.3203051118398756,
+        0.30347400341983305
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 80.0,
+      "D": 1500.0,
+      "objective": 0.3428701304494299,
+      "margins": [
+        0.013633375882777314,
+        0.33059850083824427,
+        0.08648484848484839,
+        0.9939810922157051,
+        0.03987291504472101
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.3428701304494299,
+        0.3185012052240532,
+        0.3171067307177337,
+        0.3001843248713516
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 80.0,
+      "D": 2000.0,
+      "objective": 0.3416365430618366,
+      "margins": [
+        0.01364025669505767,
+        0.33060118046016135,
+        0.08648484848484839,
+        0.9942188948771644,
+        0.03987281806366394
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.3416365430618366,
+        0.3172429491010682,
+        0.3159202977923277,
+        0.2989662689546598
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 120.0,
+      "D": 1500.0,
+      "objective": 0.30900774442271056,
+      "margins": [
+        0.013633071993976646,
+        0.33059850083824427,
+        0.08648484848484839,
+        0.9957972537317232,
+        0.03987300624979895
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.30900774442271056,
+        0.28363691508595346,
+        0.28520197531002117,
+        0.26697286942135057
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 120.0,
+      "D": 2000.0,
+      "objective": 0.3084486904882799,
+      "margins": [
+        0.013639953719934862,
+        0.330601180460168,
+        0.08648484848484839,
+        0.9959295215531512,
+        0.0398728786054624
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.3084486904882799,
+        0.28306495808489723,
+        0.2846651976284155,
+        0.2664214096676913
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    }
+  ],
+  "cbo": [
+    {
+      "iteration": 1,
+      "proposal": {
+        "M": 109.97872732952237,
+        "D": 1842.7441293373704,
+        "predicted_objective_mean": 0.6619212692313441,
+        "predicted_objective_std": 1.0522627756479017,
+        "predicted_margins_mean": {
+          "ac": 0.013645487474773605,
+          "dc": 0.3306018040185823,
+          "bess": 0.08648484848484839,
+          "frequency": 0.9827852491717215,
+          "modulation": 0.039872835386951216
+        },
+        "predicted_margins_std": {
+          "ac": 1.2042739362460357e-06,
+          "dc": 5.806673804161631e-07,
+          "bess": 5.401745285969404e-07,
+          "frequency": 0.04192937495758157,
+          "modulation": 5.437498025177095e-07
+        },
+        "independence_feasibility_probability": 1.0,
+        "log_acquisition": -1.3289005079335157,
+        "candidate_pool_seed": 3626
+      },
+      "status": "COMPLETE",
+      "scenario_cache_keys": [
+        "f7b13ce8b48f4118e07c379c0fe3e7e412b2434ef59b913809f2a35d90fb640c",
+        "056e497d8806c99cc22b57354887bd192c0e573cef1b24ccbeadbe1af4fd29c7",
+        "2ac0423e4739b338b3e73e71380973be182f71abb36e01b25eb5fc763a6556cf",
+        "0435fd07db58af22d8a67487757d91d4ab05b3c4bb07c9fadc040e2b03a49e6b"
+      ],
+      "scenario_statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ],
+      "aggregate": {
+        "M": 109.97872732952237,
+        "D": 1842.7441293373704,
+        "objective": 0.3147844804803022,
+        "margins": [
+          0.013638247342131845,
+          0.3306004944399373,
+          0.08648484848484839,
+          0.9955613567132957,
+          0.039872892719963304
+        ],
+        "feasible": true,
+        "scenario_objectives": [
+          0.3147844804803022,
+          0.28958696489588326,
+          0.2906377508598506,
+          0.2726363411149189
+        ],
+        "statuses": [
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE"
+        ]
+      }
+    },
+    {
+      "iteration": 2,
+      "proposal": {
+        "M": 31.500747706741095,
+        "D": 289.1071510501206,
+        "predicted_objective_mean": 0.5640871756659793,
+        "predicted_objective_std": 1.0107286697539195,
+        "predicted_margins_mean": {
+          "ac": 0.013472628363389713,
+          "dc": 0.3305364255867675,
+          "bess": 0.08648484848484839,
+          "frequency": 0.985627893381822,
+          "modulation": 0.03987584224753124
+        },
+        "predicted_margins_std": {
+          "ac": 5.393591907365946e-06,
+          "dc": 6.213427841163499e-07,
+          "bess": 5.373602964040861e-07,
+          "frequency": 0.04022377103096258,
+          "modulation": 5.374731943454486e-07
+        },
+        "independence_feasibility_probability": 1.0,
+        "log_acquisition": -1.240247898584446,
+        "candidate_pool_seed": 3627
+      },
+      "status": "COMPLETE",
+      "scenario_cache_keys": [
+        "bd76cbba261eaf703be291e780f068672f30b83672a58d3fca417da9c1a2a9a9",
+        "6fdc36d2ff9e755985731c387c22de9d41189cb40b5b839116638d66c4f0f01e",
+        "bc5bd4f7869f9e80c2634e431c1f0189708990991241780048ada9780d4a9897",
+        "1b648bf00330d92e109f9a87c86ee77c89f955062ff663667182967f20033480"
+      ],
+      "scenario_statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ],
+      "aggregate": {
+        "M": 31.500747706741095,
+        "D": 289.1071510501206,
+        "objective": 0.5080424215232746,
+        "margins": [
+          0.013519486488118819,
+          0.33055360843082204,
+          0.08648484848484839,
+          0.983537643422153,
+          0.03987468294270058
+        ],
+        "feasible": true,
+        "scenario_objectives": [
+          0.5080424215232746,
+          0.48849398128811106,
+          0.4728839566087381,
+          0.46222873918245444
+        ],
+        "statuses": [
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE"
+        ]
+      }
+    },
+    {
+      "iteration": 3,
+      "proposal": {
+        "M": 93.09610785357654,
+        "D": 620.0897516682744,
+        "predicted_objective_mean": 0.5764537655159243,
+        "predicted_objective_std": 0.9489258304252819,
+        "predicted_margins_mean": {
+          "ac": 0.013663285710886295,
+          "dc": 0.3306038439529642,
+          "bess": 0.08648484848484839,
+          "frequency": 0.9832487186258547,
+          "modulation": 0.03987511535617001
+        },
+        "predicted_margins_std": {
+          "ac": 2.8296168857804138e-05,
+          "dc": 3.720722549465512e-06,
+          "bess": 6.422791397726378e-07,
+          "frequency": 0.039335117748080635,
+          "modulation": 6.927644961879574e-07
+        },
+        "independence_feasibility_probability": 1.0,
+        "log_acquisition": -1.3548634181621093,
+        "candidate_pool_seed": 3628
+      },
+      "status": "COMPLETE",
+      "scenario_cache_keys": [
+        "9749c190940666e891e46a9d588b22e5c3ebf4d4baad13ff461ff4d2854d4443",
+        "8baf61c0c6d9a99eebface9095f45737cd114d79bd8592ce844c642cefefb757",
+        "f30a03dc7e101ad25c5ecf925daf4b177b2746ec02dfd7b61ab659803e80b7b4",
+        "ef2396029b5a8a879d545f1e5e2d9a1c897310d533ccd8fbe066b1c4ab2bba89"
+      ],
+      "scenario_statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ],
+      "aggregate": {
+        "M": 93.09610785357654,
+        "D": 620.0897516682744,
+        "objective": 0.33033471901788786,
+        "margins": [
+          0.01359418473374903,
+          0.3305832913529397,
+          0.08648484848484839,
+          0.9943051006350601,
+          0.039873767723903275
+        ],
+        "feasible": true,
+        "scenario_objectives": [
+          0.33033471901788786,
+          0.3055808631790971,
+          0.30532398008085176,
+          0.2878990601056937
+        ],
+        "statuses": [
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE"
+        ]
+      }
+    },
+    {
+      "iteration": 4,
+      "proposal": {
+        "M": 64.98444462753832,
+        "D": 2491.5616679005325,
+        "predicted_objective_mean": 0.7384819034384434,
+        "predicted_objective_std": 0.9707846491021321,
+        "predicted_margins_mean": {
+          "ac": 0.013767838679213208,
+          "dc": 0.3306544923336645,
+          "bess": 0.08648484848484839,
+          "frequency": 0.9779949185950978,
+          "modulation": 0.03987289824710786
+        },
+        "predicted_margins_std": {
+          "ac": 7.24464393231223e-05,
+          "dc": 4.682992982070104e-05,
+          "bess": 8.771399405745883e-07,
+          "frequency": 0.04034188001644661,
+          "modulation": 1.3929685301352701e-06
+        },
+        "independence_feasibility_probability": 1.0,
+        "log_acquisition": -1.578262457231308,
+        "candidate_pool_seed": 3629
+      },
+      "status": "COMPLETE",
+      "scenario_cache_keys": [
+        "69c23395d0f5c0ef376078d59c28580773d689638ed57d510e01def0db88f244",
+        "a6b7785b020ee8f1c0576a27071d57707b9b0117ffa620f3cdd8850c013c7029",
+        "de996606c93fd0006d952871f74e54eb1f2f936fd66cdf03e7a5a47fbbf6fcf5",
+        "c344b5c771771163eda775553e1cc48b1a1a2bdddbfa98c6d3ca24d6dfb2ba28"
+      ],
+      "scenario_statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ],
+      "aggregate": {
+        "M": 64.98444462753832,
+        "D": 2491.5616679005325,
+        "objective": 0.36223453352244667,
+        "margins": [
+          0.01364453669149477,
+          0.3306027664551787,
+          0.08648484848484839,
+          0.9934204457195079,
+          0.039872774222775464
+        ],
+        "feasible": true,
+        "scenario_objectives": [
+          0.36223453352244667,
+          0.33848129499507357,
+          0.3352736067358768,
+          0.31914973861711776
+        ],
+        "statuses": [
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE"
+        ]
+      }
+    }
+  ],
+  "note": "CBO completo; comparaci\u00f3n Sobol pendiente al registrar este punto"
+}

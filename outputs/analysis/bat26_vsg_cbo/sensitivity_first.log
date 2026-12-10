@@ -1,0 +1,53 @@
+{"jobs": [{"label": "historical_reference", "M": 120.0, "D": 2000.0, "scenario": "S1", "base_npz": "/workspace/microgrid_vsm/outputs/analysis/bat26_vsg_optimization/cases/S1_M120_D2000.npz"}, {"label": "cbo_best_new", "M": 109.97872732952237, "D": 1842.7441293373704, "scenario": "S1", "base_npz": "/workspace/microgrid_vsm/outputs/analysis/bat26_vsg_cbo/evaluations/f7b13ce8b48f4118e07c379c0fe3e7e412b2434ef59b913809f2a35d90fb640c.npz"}]}
+[
+  {
+    "label": "historical_reference",
+    "M": 120.0,
+    "D": 2000.0,
+    "scenario": "S1",
+    "base_npz": "/workspace/microgrid_vsm/outputs/analysis/bat26_vsg_optimization/cases/S1_M120_D2000.npz",
+    "refined_status": "FEASIBLE",
+    "horizon_complete": true,
+    "cache_key": "fdbd66fada66cfc6ba6050f7703af0697c1c45573129e8752bccf667c3f7b5a9",
+    "delta": {
+      "vdc_max_abs_V": 3.410814656490402e-06,
+      "frequency_max_abs_Hz": 3.933095626962313e-09,
+      "vac_max_abs_V": 0.0006996959102991696,
+      "rocof_max_abs_Hz_s": 3.087784152563944e-05,
+      "pack_current_max_abs_A": 1.6820740427192504e-06
+    },
+    "tolerances": {
+      "vdc_max_abs_V": 0.1,
+      "frequency_max_abs_Hz": 0.001,
+      "vac_max_abs_V": 0.1,
+      "rocof_max_abs_Hz_s": 0.02,
+      "pack_current_max_abs_A": 0.05
+    },
+    "status": "PASS"
+  },
+  {
+    "label": "cbo_best_new",
+    "M": 109.97872732952237,
+    "D": 1842.7441293373704,
+    "scenario": "S1",
+    "base_npz": "/workspace/microgrid_vsm/outputs/analysis/bat26_vsg_cbo/evaluations/f7b13ce8b48f4118e07c379c0fe3e7e412b2434ef59b913809f2a35d90fb640c.npz",
+    "refined_status": "FEASIBLE",
+    "horizon_complete": true,
+    "cache_key": "81936e44c47853f4976d5372a4088da024dd398ae9a002cda2593c0d79654b08",
+    "delta": {
+      "vdc_max_abs_V": 3.469333989869483e-06,
+      "frequency_max_abs_Hz": 6.518448003589583e-09,
+      "vac_max_abs_V": 0.0007092727627622253,
+      "rocof_max_abs_Hz_s": 3.404090607011384e-05,
+      "pack_current_max_abs_A": 1.710933370979717e-06
+    },
+    "tolerances": {
+      "vdc_max_abs_V": 0.1,
+      "frequency_max_abs_Hz": 0.001,
+      "vac_max_abs_V": 0.1,
+      "rocof_max_abs_Hz_s": 0.02,
+      "pack_current_max_abs_A": 0.05
+    },
+    "status": "PASS"
+  }
+]
