@@ -1,0 +1,11 @@
+{
+  "description": "Directed controller bench with frozen AC states and externally imposed Vdc; physical plant trajectory is not simulated.",
+  "initial_xi_V": 8.0,
+  "xi_before_release_V": -12.426565634702206,
+  "xi_final_V": -2.4265656347022166,
+  "raw_gap_before_release_V": 0.006854648867005153,
+  "raw_gap_after_release_V": 0.0,
+  "without_antiwindup_xi_before_release_V": 8.0,
+  "saturated_initial": true,
+  "unsaturated_after_release": true
+}
