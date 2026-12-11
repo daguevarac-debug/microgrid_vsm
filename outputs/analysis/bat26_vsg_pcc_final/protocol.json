@@ -1,0 +1,17 @@
+{
+  "base_commit": "b6cb63c3a6a506cd190a5d2028126309dc869ee3",
+  "gain_freeze_commit": "b72e108",
+  "principal": "pi",
+  "comparative": "feedforward",
+  "M": 126.400642, "D": 629.032697,
+  "feedforward_ohm": 0.334, "kp": 0.1, "ki_per_s": 1.0, "kaw_per_s": 20.0,
+  "load_pre_W": 3000, "horizon_s": 5.7,
+  "scenarios": [
+    {"id":"J1","temperature_C":35,"irradiance_W_m2":900,"soc":0.22,"qeff_Ah":40,"load_post_W":3450,"phase_deg":30},
+    {"id":"J2","temperature_C":55,"irradiance_W_m2":900,"soc":0.75,"qeff_Ah":36,"load_post_W":3900,"phase_deg":75},
+    {"id":"J3","temperature_C":35,"irradiance_W_m2":700,"soc":0.75,"qeff_Ah":36,"load_post_W":3900,"phase_deg":120},
+    {"id":"J4","temperature_C":55,"irradiance_W_m2":700,"soc":0.22,"qeff_Ah":40,"load_post_W":3450,"phase_deg":15}
+  ],
+  "phase_definition": "Electrical theta at the instant immediately after switching; rotate all abc states from the phase-zero periodic orbit by the same angle.",
+  "scope": "H1-H5 regression; J1-J4 independent; no retuning. PASS requires complete horizon and historical criteria, plus admissible periodic orbits and reliable local stability. Failures remain recorded."
+}
