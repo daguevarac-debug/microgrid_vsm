@@ -1,17 +1,18 @@
 """Full-horizon inertial-frame check of the selected pair for both load-step sizes."""
+import argparse
+import json
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from scipy.integrate import solve_ivp
 from validation.bat26_vsg_verification import (
-    OUT, PROTOCOL, dense_ac, initial, measured_rows, model_for, write_json,
+    OUT, PROTOCOL, dense_ac, measured_rows, model_for, write_json,
 )
 
 
 def check(s):
     model = model_for(s,*PROTOCOL['strategies']['sobol'])
     # Read the independently verified pre-event admission before perturbing.
-    import json
     directory = OUT/s['id']/'sobol'
     case = json.loads((directory/'verification.json').read_text())
     if case['pre']['verdict'] != 'PASS':
@@ -38,5 +39,9 @@ def check(s):
 
 
 if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--case',choices=('H1','H4'),action='append')
+    args = parser.parse_args()
+    cases = args.case or ('H1','H4')
     with ProcessPoolExecutor(2) as pool:
-        list(pool.map(check,[s for s in PROTOCOL['scenarios'] if s['id'] in ('H1','H4')]))
+        list(pool.map(check,[s for s in PROTOCOL['scenarios'] if s['id'] in cases]))

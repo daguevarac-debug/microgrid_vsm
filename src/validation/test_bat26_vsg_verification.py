@@ -58,6 +58,21 @@ class VerificationTests(unittest.TestCase):
         q=np.array([.4,-.7])
         np.testing.assert_allclose(nonlinear_period_map(lambda u:a@u,a,.02,5)(q),expm(.02*a)@q)
 
+    def test_dense_voltage_finds_intersample_violation(self):
+        from types import SimpleNamespace
+        from validation.bat26_vsg_verification import dense_ac
+        m = SimpleNamespace(lcl=SimpleNamespace(L2=1.,R2=0.),
+                            _load_at_time=lambda t:SimpleNamespace(l_h=1.,r_ohm=0.))
+        def interpolated(t):
+            y = np.zeros((15,) + np.shape(t))
+            y[4:7] = 2*(105. - 2*np.exp(-((t-.00027)/.00008)**2))
+            return y
+        sol = SimpleNamespace(sol=interpolated)
+        fine = dense_ac(sol,m,.00005,.001)
+        self.assertGreater(np.min(interpolated(np.array([0.,.0005,.001]))[4]/2),104.5)
+        self.assertAlmostEqual(fine['min']['value_V'],103.,places=6)
+        self.assertAlmostEqual(fine['min']['time_s'],.00027,places=9)
+
     def test_retirement_threshold_is_inclusive(self):
         row=signals(self.model,0,self.x)[None,:]
         self.assertEqual(bounds_margins(row)['soh_low'],0)

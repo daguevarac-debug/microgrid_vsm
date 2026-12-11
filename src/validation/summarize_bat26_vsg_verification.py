@@ -6,7 +6,6 @@ import hashlib
 import json
 import platform
 from collections import Counter
-from pathlib import Path
 
 import matplotlib
 matplotlib.use('Agg')
@@ -60,6 +59,11 @@ def summaries():
         directory = OUT/s['id']/k
         data = read(directory,'verification.json')
         floquet = read(directory,'floquet.json')
+        abc_map = read(directory,'abc_map_check.json')
+        for stage,result in abc_map.items():
+            if result['max_error'] > 5e-4:
+                floquet[stage]['verdict']='REVIEW'
+                floquet[stage]['reasons'].append('abc directional map discrepancy')
         pre,step,post = data['pre'],data.get('step',{}),data.get('post',{})
         keys = dict(case=s['id'],strategy=k)
         row = dict(**keys,M=data['parameters'][0],D=data['parameters'][1],
@@ -96,12 +100,25 @@ def summaries():
                 t,a=trajectory['time_s'],trajectory['signals']
                 assert t[0]==0 and t[-1]==PROTOCOL['horizon_s'] and np.all(np.diff(t)>0)
                 assert a.shape==(len(t),17) and np.isfinite(a).all()
+                early=t<=1.5
+                pack=a[early,7]
+                row.update(energy_abs_first1p5_Wh=np.trapezoid(abs(pack),t[early])/3600,
+                           energy_incremental_first1p5_Wh=np.trapezoid(abs(pack-pre['mean']['p_pack_W']),t[early])/3600,
+                           pack_current_abs_A=max(abs(a[:,3])),bus_current_abs_A=max(abs(a[:,4])),
+                           bus_power_abs_W=max(abs(a[:,6])),pack_voltage_min_V=min(a[:,8]),
+                           pack_voltage_max_V=max(a[:,8]),modulation_peak=max(a[:,12]),
+                           dc_balance_abs_W=max(abs(a[:,16])),
+                           ref_limited_all_samples=bool(np.all(a[:,14]<PROTOCOL['p_ref_W'])))
                 y=trajectory['states']
                 assert y.shape==(len(t),15) and np.isfinite(y).all()
                 times=np.unique(np.r_[np.arange(0,.005,25e-6),np.arange(.005,.061,.001),
                                       np.arange(.08,5.701,.02),5.7])
                 for j in np.unique(np.searchsorted(t,np.round(times,12)).clip(max=len(t)-1)):
                     time_history.append(dict(**keys,time_s=t[j],**dict(zip(trajectory['columns'],a[j]))))
+        if k=='sobol' and s['id'] in ('H1','H4') and 'vac_min_V' in row:
+            full = read(directory,'full_abc_check.json')
+            row['full_abc_min_delta_V'] = abs(full['ac_dense']['min']['value_V']-row['vac_min_V'])
+            agreement = agreement and full['horizon_s']==PROTOCOL['horizon_s'] and row['full_abc_min_delta_V']<1e-3
         row['verdict'],row['reason']=classify(pre,step,post,floquet,agreement)
         for stage,op in [('pre',pre),('step',step),('post',post)]:
             for name,value in op.get('margins',{}).items():
@@ -115,7 +132,7 @@ def summaries():
                          rc_closure_V=op.get('rc_closure_V'))
             if 'modes' in v:
                 dominant = next(z for z in v['modes'] if not z['phase'])
-                point.update(rho=v['rho_transverse'],margin=v['margin'],alpha_per_s=v['max_exponent_per_s'],
+                point.update(abc_map_action_error=abc_map[stage]['max_error'],rho=v['rho_transverse'],margin=v['margin'],alpha_per_s=v['max_exponent_per_s'],
                              phase_error=v['phase_residual'],overlap=v['phase_overlap'],
                              dominant=dominant['dominant_states'],notes=', '.join(v['reasons']))
                 for i,z in enumerate(v['modes']):
@@ -148,7 +165,7 @@ def figures(matrix,points,modes):
         ax.set_xticks(range(len(labels)),labels)
         ax.grid(alpha=.2)
     axes[0].axhline(104.5,ls='--',color='black',lw=.9)
-    axes[0].set(ylabel='Mínimo AC en PCC (V)',title='Círculo: extremo denso   ×: muestreo cada 0,5 ms')
+    axes[0].set(ylabel='Mínimo AC en PCC (V)',title='Mínimo interpolado (●) y mínimo muestreado a 0,5 ms (×)')
     axes[0].legend(ncol=3)
     axes[1].scatter(range(len(labels)),[s['load_post_W'] for s in PROTOCOL['scenarios']],
                     marker='_',s=120,color='black',label='Carga nominal R-L')
@@ -202,7 +219,7 @@ def figures(matrix,points,modes):
 def manifest():
     files=[p for p in OUT.rglob('*') if p.is_file() and p.name!='manifest.json']
     files.extend((ROOT/'src/validation').glob('*vsg*verification*.py'))
-    files.extend(ROOT/'src/validation'/name for name in ('bat26_vsg_abc_check.py','bat26_vsg_fast_floquet.py'))
+    files.extend(ROOT/'src/validation'/name for name in ('bat26_vsg_abc_check.py','bat26_vsg_fast_floquet.py','bat26_vsg_full_check.py','bat26_vsg_map_check.py'))
     hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
     write_json(OUT/'manifest.json',dict(base=PROTOCOL['base'],frozen_protocol_commit='eb15761',
                python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,
