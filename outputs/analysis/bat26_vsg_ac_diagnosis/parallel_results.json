@@ -1,0 +1,140 @@
+[
+  {
+    "case": "S1",
+    "period_s": 0.01666486655324183,
+    "instantaneous": {
+      "min_V": 102.54842758208565,
+      "time_s": 0.0002726334467563034,
+      "below_s": 0.0005657753128818854,
+      "recovery_s": 0.0009797935590065462,
+      "window_end_s": 0.05999763344674973
+    },
+    "phase_a_rms": {
+      "min_V": 106.20032800177188,
+      "time_s": 0.014047633446754786,
+      "below_s": 0.0,
+      "recovery_s": null,
+      "window_end_s": 0.05999763344674973
+    },
+    "rms_definition": "phase a, trailing period of pre-event orbit, integral v_a^2",
+    "initial_internal_J": 0.20583326963360316,
+    "final_internal_J": -4.440892098500626e-16,
+    "internal_dissipation_integral_J": 0.20588967953793227,
+    "internal_balance_error_J": 5.6409904328674765e-05,
+    "filter_and_load_balance_max_W": 1.815436689867056e-12,
+    "kcl_error_A": 0.0,
+    "kv_balance_W": 1.2088802181509095e-12,
+    "independent_current_error_A": 4.890381060107529e-07,
+    "independent_pcc_error_V": 4.764143568536383e-07,
+    "branch_current_error_A": 4.075317558971392e-07,
+    "solver_refinement_A": 4.425473321134632e-10,
+    "bridge_min_V": 109.99999999999993,
+    "bridge_max_V": 110.0000000000001,
+    "vdc_min_V": 348.47065616234755,
+    "vdc_max_V": 351.38007778055345,
+    "sampling_sensitivity": {
+      "instantaneous": {
+        "min_V": 0.0035946203801557886,
+        "time_s": 1.2500000002350908e-05,
+        "below_s": 2.6554626782985136e-07
+      },
+      "phase_a_rms": {
+        "min_V": 0.00013678456063814792,
+        "time_s": 1.2500000004262574e-05,
+        "below_s": 0.0
+      }
+    }
+  },
+  {
+    "case": "H3",
+    "period_s": 0.01666486655324183,
+    "instantaneous": {
+      "min_V": 98.4869080470743,
+      "time_s": 0.0002726334467563034,
+      "below_s": 0.0025256095475983315,
+      "recovery_s": 0.010083185069789183,
+      "window_end_s": 0.05999763344674973
+    },
+    "phase_a_rms": {
+      "min_V": 105.50528083495838,
+      "time_s": 0.014022633446754789,
+      "below_s": 0.0,
+      "recovery_s": null,
+      "window_end_s": 0.05999763344674973
+    },
+    "rms_definition": "phase a, trailing period of pre-event orbit, integral v_a^2",
+    "initial_internal_J": 0.3528570336576057,
+    "final_internal_J": 0.0,
+    "internal_dissipation_integral_J": 0.3529537363507774,
+    "internal_balance_error_J": 9.670269317174629e-05,
+    "filter_and_load_balance_max_W": 1.8340884366807586e-12,
+    "kcl_error_A": 5.551115123125783e-17,
+    "kv_balance_W": 1.4756806887561424e-12,
+    "independent_current_error_A": 1.1119485847643773e-06,
+    "independent_pcc_error_V": 1.063407438550712e-06,
+    "branch_current_error_A": 7.942489883561166e-07,
+    "solver_refinement_A": 8.781810834079806e-10,
+    "bridge_min_V": 109.99999999999993,
+    "bridge_max_V": 110.00000000000009,
+    "vdc_min_V": 345.5233909905861,
+    "vdc_max_V": 351.38007778055345,
+    "sampling_sensitivity": {
+      "instantaneous": {
+        "min_V": 0.012548212648979984,
+        "time_s": 1.2500000002350908e-05,
+        "below_s": 9.973531837569136e-06
+      },
+      "phase_a_rms": {
+        "min_V": 0.00013903408478199708,
+        "time_s": 1.2500000004259104e-05,
+        "below_s": 0.0
+      }
+    }
+  },
+  {
+    "case": "H4",
+    "period_s": 0.01666486655324183,
+    "instantaneous": {
+      "min_V": 98.48690804706551,
+      "time_s": 0.0002726334467563034,
+      "below_s": 0.002525676454538225,
+      "recovery_s": 0.010083194234661868,
+      "window_end_s": 0.05999763344674973
+    },
+    "phase_a_rms": {
+      "min_V": 105.50535085223414,
+      "time_s": 0.014022633446754789,
+      "below_s": 0.0,
+      "recovery_s": null,
+      "window_end_s": 0.05999763344674973
+    },
+    "rms_definition": "phase a, trailing period of pre-event orbit, integral v_a^2",
+    "initial_internal_J": 0.3528570336576057,
+    "final_internal_J": 0.0,
+    "internal_dissipation_integral_J": 0.35295373635077737,
+    "internal_balance_error_J": 9.670269317169078e-05,
+    "filter_and_load_balance_max_W": 1.809219440929155e-12,
+    "kcl_error_A": 0.0,
+    "kv_balance_W": 1.3663098430427567e-12,
+    "independent_current_error_A": 1.1119485812116636e-06,
+    "independent_pcc_error_V": 1.063407438550712e-06,
+    "branch_current_error_A": 7.942489848034029e-07,
+    "solver_refinement_A": 8.781775306943018e-10,
+    "bridge_min_V": 109.99999999999993,
+    "bridge_max_V": 110.0000000000001,
+    "vdc_min_V": 334.7764954143791,
+    "vdc_max_V": 339.9836130987939,
+    "sampling_sensitivity": {
+      "instantaneous": {
+        "min_V": 0.012548212645782542,
+        "time_s": 1.2500000002350908e-05,
+        "below_s": 9.969741916755759e-06
+      },
+      "phase_a_rms": {
+        "min_V": 0.00013711352033851654,
+        "time_s": 1.2500000004259104e-05,
+        "below_s": 0.0
+      }
+    }
+  }
+]
