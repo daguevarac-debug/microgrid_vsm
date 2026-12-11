@@ -25,7 +25,7 @@ def worst(verdicts):
 def table(name, rows):
     fields = list(dict.fromkeys(key for row in rows for key in row))
     with (OUT/name).open('w',newline='') as f:
-        writer = csv.DictWriter(f,fieldnames=fields)
+        writer = csv.DictWriter(f,fieldnames=fields,lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -81,6 +81,12 @@ def summaries():
             inside = step['ac_dense']['min']['time_s'] < abc['horizon_s']
             diff = abs(vac-ref) if inside else None
             agreement = inside and diff < 1e-3
+            legacy_path = ROOT/'outputs/analysis/bat26_vsg_optimization/cases'/f"{s['id']}_M{data['parameters'][0]}_D{data['parameters'][1]}.npz"
+            if s['id'][0]=='S' and k in ('historical','grid'):
+                with np.load(legacy_path) as legacy:
+                    previous = legacy['signals']
+                row['prior_sampled_vac_min_V'] = float(previous[:,3].min())
+                row['prior_sampled_vs_current_500us_V'] = abs(row['prior_sampled_vac_min_V']-step['vac_min_legacy_grid_V'])
             row.update(horizon_s=step['horizon_s'],vac_min_V=vac,
                        vac_low_margin_V=step['margins']['vac_low_V'],
                        vac_max_V=step['ac_dense']['max']['value_V'],

@@ -1,0 +1,458 @@
+{
+  "pre": {
+    "verdict": "PASS",
+    "reasons": [],
+    "period_s": 0.01666591171873456,
+    "rho_transverse": 0.9995655690743582,
+    "margin": 0.0004344309256417711,
+    "max_exponent_per_s": -0.026072700097581704,
+    "phase_residual": 5.589664335721648e-12,
+    "phase_overlap": 1.0,
+    "regimes": [
+      [
+        "ok",
+        false,
+        true,
+        true,
+        false,
+        true
+      ]
+    ],
+    "sensitivity": {
+      "reference": {
+        "matrix_inf": 0.0,
+        "eig_max": 0.0,
+        "rho_delta": 0.0
+      },
+      "local_jacobian_check": {
+        "matrix_inf": 2.0417069712685715e-10,
+        "eig_max": 5.5904499916602993e-11,
+        "rho_delta": 0.0
+      },
+      "base": {
+        "matrix_inf": 6.465236505539287e-09,
+        "eig_max": 5.460284134561899e-12,
+        "rho_delta": 1.2212453270876722e-15
+      },
+      "epsilon": {
+        "matrix_inf": 1.6924828526851594e-09,
+        "eig_max": 1.0348403366043101e-11,
+        "rho_delta": 1.2212453270876722e-15
+      },
+      "step": {
+        "matrix_inf": 1.6389332724250666e-09,
+        "eig_max": 1.0954416910915361e-11,
+        "rho_delta": 4.440892098500626e-16
+      },
+      "coarse": {
+        "matrix_inf": 3.504798313125621e-06,
+        "eig_max": 1.565599204651773e-06,
+        "rho_delta": 3.3306690738754696e-16
+      },
+      "fine": {
+        "matrix_inf": 2.799325920265072e-09,
+        "eig_max": 1.4010621993311207e-09,
+        "rho_delta": 3.3306690738754696e-16
+      }
+    },
+    "modes": [
+      {
+        "mu_real": 1.0000000000006244,
+        "mu_imag": 0.0,
+        "modulus": 1.0000000000006244,
+        "phase": true,
+        "tangent_overlap": 1.0,
+        "dominant_states": "theta/vc_a/i1_a",
+        "lambda_real": 3.7465062793240513e-11,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 3.7465062793240513e-11,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 0.9995655690743582,
+        "mu_imag": 0.0,
+        "modulus": 0.9995655690743582,
+        "phase": false,
+        "tangent_overlap": 0.0,
+        "dominant_states": "Vrc/Vdc/i1_b",
+        "lambda_real": -0.026072700097581707,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 0.026072700097581707,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 0.7316040230337693,
+        "mu_imag": 0.0,
+        "modulus": 0.7316040230337693,
+        "phase": false,
+        "tangent_overlap": 0.9995284783375449,
+        "dominant_states": "theta/i2_a/i1_a",
+        "lambda_real": -18.751801209685663,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 18.751801209685663,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": -0.00778650850928455,
+        "mu_imag": 0.32299390301423947,
+        "modulus": 0.32308774520110956,
+        "phase": false,
+        "tangent_overlap": 0.25945891377869895,
+        "dominant_states": "i1_b/i1_a/i1_c",
+        "lambda_real": -67.79295094981832,
+        "lambda_imag": 95.69827188600298,
+        "natural_frequency_rad_s": 117.27763401626,
+        "modal_frequency_hz": 15.230853016009533,
+        "zeta": 0.5780552406132199
+      },
+      {
+        "mu_real": -0.00778650850928455,
+        "mu_imag": -0.32299390301423947,
+        "modulus": 0.32308774520110956,
+        "phase": false,
+        "tangent_overlap": 0.25945891377869895,
+        "dominant_states": "i1_b/i1_a/i1_c",
+        "lambda_real": -67.79295094981832,
+        "lambda_imag": -95.69827188600298,
+        "natural_frequency_rad_s": 117.27763401626,
+        "modal_frequency_hz": 15.230853016009533,
+        "zeta": 0.5780552406132199
+      },
+      {
+        "mu_real": -0.007787402419440478,
+        "mu_imag": 0.3229898482197466,
+        "modulus": 0.3230837131293641,
+        "phase": false,
+        "tangent_overlap": 7.52886265987508e-12,
+        "dominant_states": "i1_a/i1_b/i1_c",
+        "lambda_real": -67.7936997766522,
+        "lambda_imag": 95.69845600246116,
+        "natural_frequency_rad_s": 117.27821711921548,
+        "modal_frequency_hz": 15.230882319053956,
+        "zeta": 0.5780587515901495
+      },
+      {
+        "mu_real": -0.007787402419440478,
+        "mu_imag": -0.3229898482197466,
+        "modulus": 0.3230837131293641,
+        "phase": false,
+        "tangent_overlap": 7.52886265987508e-12,
+        "dominant_states": "i1_a/i1_b/i1_c",
+        "lambda_real": -67.7936997766522,
+        "lambda_imag": -95.69845600246116,
+        "natural_frequency_rad_s": 117.27821711921548,
+        "modal_frequency_hz": 15.230882319053956,
+        "zeta": 0.5780587515901495
+      },
+      {
+        "mu_real": -0.007785385003349035,
+        "mu_imag": 0.32298652665004796,
+        "modulus": 0.3230803439039777,
+        "phase": false,
+        "tangent_overlap": 0.34962711527475093,
+        "dominant_states": "i1_c/i1_a/i1_b",
+        "lambda_real": -67.79432550839422,
+        "lambda_imag": 95.6980963043065,
+        "natural_frequency_rad_s": 117.27828531917763,
+        "modal_frequency_hz": 15.230825071314621,
+        "zeta": 0.5780637508801327
+      },
+      {
+        "mu_real": -0.007785385003349035,
+        "mu_imag": -0.32298652665004796,
+        "modulus": 0.3230803439039777,
+        "phase": false,
+        "tangent_overlap": 0.34962711527475093,
+        "dominant_states": "i1_c/i1_a/i1_b",
+        "lambda_real": -67.79432550839422,
+        "lambda_imag": -95.6980963043065,
+        "natural_frequency_rad_s": 117.27828531917763,
+        "modal_frequency_hz": 15.230825071314621,
+        "zeta": 0.5780637508801327
+      },
+      {
+        "mu_real": 0.004888012716476499,
+        "mu_imag": 0.0,
+        "modulus": 0.004888012716476499,
+        "phase": false,
+        "tangent_overlap": 0.018271520126950415,
+        "dominant_states": "Vdc/theta/omega",
+        "lambda_real": -319.27262938542486,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 319.27262938542486,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 1.179608740052196e-07,
+        "mu_imag": 0.0,
+        "modulus": 1.179608740052196e-07,
+        "phase": false,
+        "tangent_overlap": 1.1697624538883257e-06,
+        "dominant_states": "i2_b/i2_c/i2_a",
+        "lambda_real": -957.2181296123265,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 957.2181296123265,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 1.1792047744333773e-07,
+        "mu_imag": 3.708467828970179e-11,
+        "modulus": 1.1792048327469696e-07,
+        "phase": false,
+        "tangent_overlap": 0.4886870724204971,
+        "dominant_states": "i2_a/i2_c/i2_b",
+        "lambda_real": -957.2386785328721,
+        "lambda_imag": 0.018870186637957167,
+        "natural_frequency_rad_s": 957.2386787188675,
+        "modal_frequency_hz": 0.0030032834804975166,
+        "zeta": 0.9999999998056959
+      },
+      {
+        "mu_real": 1.1792047744333773e-07,
+        "mu_imag": -3.708467828970179e-11,
+        "modulus": 1.1792048327469696e-07,
+        "phase": false,
+        "tangent_overlap": 0.4886870724204971,
+        "dominant_states": "i2_a/i2_c/i2_b",
+        "lambda_real": -957.2386785328721,
+        "lambda_imag": -0.018870186637957167,
+        "natural_frequency_rad_s": 957.2386787188675,
+        "modal_frequency_hz": 0.0030032834804975166,
+        "zeta": 0.9999999998056959
+      }
+    ]
+  },
+  "post": {
+    "verdict": "PASS",
+    "reasons": [],
+    "period_s": 0.016665220038595375,
+    "rho_transverse": 0.999573931049831,
+    "margin": 0.0004260689501689452,
+    "max_exponent_per_s": -0.025571804173451607,
+    "phase_residual": 1.0992180796849593e-11,
+    "phase_overlap": 1.0,
+    "regimes": [
+      [
+        "ok",
+        false,
+        true,
+        true,
+        false,
+        true
+      ]
+    ],
+    "sensitivity": {
+      "reference": {
+        "matrix_inf": 0.0,
+        "eig_max": 0.0,
+        "rho_delta": 0.0
+      },
+      "local_jacobian_check": {
+        "matrix_inf": 2.0754666896509368e-10,
+        "eig_max": 4.233573365246564e-11,
+        "rho_delta": 0.0
+      },
+      "base": {
+        "matrix_inf": 8.010739037891024e-09,
+        "eig_max": 7.142154923034383e-12,
+        "rho_delta": 4.9960036108132044e-15
+      },
+      "epsilon": {
+        "matrix_inf": 2.0835442807778373e-09,
+        "eig_max": 7.960275972221584e-12,
+        "rho_delta": 1.4432899320127035e-15
+      },
+      "step": {
+        "matrix_inf": 2.080021380985043e-09,
+        "eig_max": 7.873447182145536e-12,
+        "rho_delta": 1.1102230246251565e-15
+      },
+      "coarse": {
+        "matrix_inf": 3.339880233341399e-06,
+        "eig_max": 1.3173677726866547e-06,
+        "rho_delta": 3.774758283725532e-15
+      },
+      "fine": {
+        "matrix_inf": 2.9364997598859137e-09,
+        "eig_max": 1.1862176651607852e-09,
+        "rho_delta": 4.9960036108132044e-15
+      }
+    },
+    "modes": [
+      {
+        "mu_real": 1.0000000000005036,
+        "mu_imag": 0.0,
+        "modulus": 1.0000000000005036,
+        "phase": true,
+        "tangent_overlap": 1.0,
+        "dominant_states": "theta/i1_a/i2_a",
+        "lambda_real": 3.021845272991006e-11,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 3.021845272991006e-11,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 0.999573931049831,
+        "mu_imag": 0.0,
+        "modulus": 0.999573931049831,
+        "phase": false,
+        "tangent_overlap": 0.0,
+        "dominant_states": "Vrc/Vdc/i1_b",
+        "lambda_real": -0.025571804173451607,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 0.025571804173451607,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 0.7315985340225378,
+        "mu_imag": 0.0,
+        "modulus": 0.7315985340225378,
+        "phase": false,
+        "tangent_overlap": 0.9996452090429427,
+        "dominant_states": "theta/i2_a/i1_a",
+        "lambda_real": -18.75302969538209,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 18.75302969538209,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 0.14339468690184382,
+        "mu_imag": 0.22638378395381606,
+        "modulus": 0.26797696518343866,
+        "phase": false,
+        "tangent_overlap": 0.2617956713506146,
+        "dominant_states": "i1_b/i1_a/i1_c",
+        "lambda_real": -79.01811376769065,
+        "lambda_imag": 60.375396714654904,
+        "natural_frequency_rad_s": 99.44370684892868,
+        "modal_frequency_hz": 9.609042828271507,
+        "zeta": 0.794601451127844
+      },
+      {
+        "mu_real": 0.14339468690184382,
+        "mu_imag": -0.22638378395381606,
+        "modulus": 0.26797696518343866,
+        "phase": false,
+        "tangent_overlap": 0.2617956713506146,
+        "dominant_states": "i1_b/i1_a/i1_c",
+        "lambda_real": -79.01811376769065,
+        "lambda_imag": -60.375396714654904,
+        "natural_frequency_rad_s": 99.44370684892868,
+        "modal_frequency_hz": 9.609042828271507,
+        "zeta": 0.794601451127844
+      },
+      {
+        "mu_real": 0.1433933359131914,
+        "mu_imag": 0.22637955542857585,
+        "modulus": 0.26797267006236475,
+        "phase": false,
+        "tangent_overlap": 5.288678094451071e-12,
+        "dominant_states": "i1_b/i1_a/i1_c",
+        "lambda_real": -79.01907553580402,
+        "lambda_imag": 60.37514561025947,
+        "natural_frequency_rad_s": 99.44431862099079,
+        "modal_frequency_hz": 9.609002863765742,
+        "zeta": 0.7946062342381479
+      },
+      {
+        "mu_real": 0.1433933359131914,
+        "mu_imag": -0.22637955542857585,
+        "modulus": 0.26797267006236475,
+        "phase": false,
+        "tangent_overlap": 5.288678094451071e-12,
+        "dominant_states": "i1_b/i1_a/i1_c",
+        "lambda_real": -79.01907553580402,
+        "lambda_imag": -60.37514561025947,
+        "natural_frequency_rad_s": 99.44431862099079,
+        "modal_frequency_hz": 9.609002863765742,
+        "zeta": 0.7946062342381479
+      },
+      {
+        "mu_real": 0.1433896219278431,
+        "mu_imag": 0.22637770848348343,
+        "modulus": 0.2679691224280193,
+        "phase": false,
+        "tangent_overlap": 0.35221614550534014,
+        "dominant_states": "i1_a/i1_c/i1_b",
+        "lambda_real": -79.01986993751295,
+        "lambda_imag": 60.375626874889704,
+        "natural_frequency_rad_s": 99.44524204544614,
+        "modal_frequency_hz": 9.609079459410578,
+        "zeta": 0.7946068440499259
+      },
+      {
+        "mu_real": 0.1433896219278431,
+        "mu_imag": -0.22637770848348343,
+        "modulus": 0.2679691224280193,
+        "phase": false,
+        "tangent_overlap": 0.35221614550534014,
+        "dominant_states": "i1_a/i1_c/i1_b",
+        "lambda_real": -79.01986993751295,
+        "lambda_imag": -60.375626874889704,
+        "natural_frequency_rad_s": 99.44524204544614,
+        "modal_frequency_hz": 9.609079459410578,
+        "zeta": 0.7946068440499259
+      },
+      {
+        "mu_real": 0.006588229954188201,
+        "mu_imag": 0.0,
+        "modulus": 0.006588229954188201,
+        "phase": false,
+        "tangent_overlap": 0.023772664842770155,
+        "dominant_states": "Vdc/i2_b/i1_b",
+        "lambda_real": -301.37439233547076,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 301.37439233547076,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 3.145377043425722e-07,
+        "mu_imag": 0.0,
+        "modulus": 3.145377043425722e-07,
+        "phase": false,
+        "tangent_overlap": 1.2642620862532973e-07,
+        "dominant_states": "i2_a/i2_c/i2_b",
+        "lambda_real": -898.4076925894473,
+        "lambda_imag": 0.0,
+        "natural_frequency_rad_s": 898.4076925894473,
+        "modal_frequency_hz": 0.0,
+        "zeta": null
+      },
+      {
+        "mu_real": 3.1437528291899626e-07,
+        "mu_imag": 1.42382852233947e-10,
+        "modulus": 3.143753151621093e-07,
+        "phase": false,
+        "tangent_overlap": 0.5641068651800873,
+        "dominant_states": "i2_a/i2_c/i2_b",
+        "lambda_real": -898.4386800122414,
+        "lambda_imag": 0.027176793433026324,
+        "natural_frequency_rad_s": 898.4386804232756,
+        "modal_frequency_hz": 0.0043253210122534995,
+        "zeta": 0.9999999995425016
+      },
+      {
+        "mu_real": 3.1437528291899626e-07,
+        "mu_imag": -1.42382852233947e-10,
+        "modulus": 3.143753151621093e-07,
+        "phase": false,
+        "tangent_overlap": 0.5641068651800873,
+        "dominant_states": "i2_a/i2_c/i2_b",
+        "lambda_real": -898.4386800122414,
+        "lambda_imag": -0.027176793433026324,
+        "natural_frequency_rad_s": 898.4386804232756,
+        "modal_frequency_hz": 0.0043253210122534995,
+        "zeta": 0.9999999995425016
+      }
+    ]
+  }
+}
