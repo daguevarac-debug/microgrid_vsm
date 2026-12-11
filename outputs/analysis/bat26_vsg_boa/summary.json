@@ -1,0 +1,187 @@
+{
+  "counts": {
+    "initial_pairs_reused": 4,
+    "initial_scenario_results_reused": 16,
+    "proposal_pairs_requested": 8,
+    "proposal_pairs_new": 8,
+    "proposal_pairs_fully_cached": 0,
+    "scenario_requests": 32,
+    "scenario_runs_new": 32,
+    "scenario_results_reused": 0
+  },
+  "initial_population": [
+    {
+      "M": 2.0,
+      "D": 200.0,
+      "objective": 3.8970228960075555,
+      "margins": [
+        0.01348922304317894,
+        0.33052883249828324,
+        0.08648484848484839,
+        0.8345993096866522,
+        0.039876096716618736
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        3.8134498632698324,
+        3.8970228960075555,
+        3.5772529327940146,
+        3.7007485781412606
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 120.0,
+      "D": 2000.0,
+      "objective": 0.3084486904882799,
+      "margins": [
+        0.013639953719934862,
+        0.330601180460168,
+        0.08648484848484839,
+        0.9959295215531512,
+        0.0398728786054624
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.3084486904882799,
+        0.28306495808489723,
+        0.2846651976284155,
+        0.2664214096676913
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 20.0,
+      "D": 1500.0,
+      "objective": 0.6131696190299996,
+      "margins": [
+        0.013636058210060108,
+        0.33059850083824427,
+        0.08648484848484839,
+        0.9819098265268309,
+        0.0398729977155966
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.6131696190299996,
+        0.597160786870972,
+        0.5711051290452432,
+        0.5650614736001626
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    },
+    {
+      "M": 80.0,
+      "D": 200.0,
+      "objective": 0.3462072293849181,
+      "margins": [
+        0.01345443765163943,
+        0.33052883249829995,
+        0.08648484848484839,
+        0.9930931136199064,
+        0.03987695405850611
+      ],
+      "feasible": true,
+      "scenario_objectives": [
+        0.3462072293849181,
+        0.321911770406771,
+        0.3203051118398756,
+        0.30347400341983305
+      ],
+      "statuses": [
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE",
+        "FEASIBLE"
+      ]
+    }
+  ],
+  "best_BOA_population": {
+    "M": 120.0,
+    "D": 2000.0,
+    "objective": 0.3084486904882799,
+    "margins": [
+      0.013639953719934862,
+      0.330601180460168,
+      0.08648484848484839,
+      0.9959295215531512,
+      0.0398728786054624
+    ],
+    "feasible": true,
+    "scenario_objectives": [
+      0.3084486904882799,
+      0.28306495808489723,
+      0.2846651976284155,
+      0.2664214096676913
+    ],
+    "statuses": [
+      "FEASIBLE",
+      "FEASIBLE",
+      "FEASIBLE",
+      "FEASIBLE"
+    ]
+  },
+  "previous_sobol_best": {
+    "M": 126.40064163692296,
+    "D": 629.0326974354684,
+    "objective": 0.3064337636083077,
+    "margins": [
+      0.013594923788314294,
+      0.33058365996746086,
+      0.08648484848484839,
+      0.99573850473584,
+      0.039873862764492896
+    ],
+    "feasible": true,
+    "scenario_objectives": [
+      0.3064337636083077,
+      0.2809796339473747,
+      0.2827889552336143,
+      0.26445238234456164
+    ],
+    "statuses": [
+      "FEASIBLE",
+      "FEASIBLE",
+      "FEASIBLE",
+      "FEASIBLE"
+    ]
+  },
+  "comparison_first_four": {
+    "cbo": 0.3084486904882799,
+    "sobol": 0.3064337636083077,
+    "boa": 0.3084486904882799
+  },
+  "diversity": [
+    {
+      "iteration": 1,
+      "before": 0.72078564258008,
+      "after": 0.7191483305712202,
+      "best_after": 0.3084486904882799
+    },
+    {
+      "iteration": 2,
+      "before": 0.7191483305712202,
+      "after": 0.7191127346508095,
+      "best_after": 0.3084486904882799
+    }
+  ],
+  "total_pair_wall_s": 1594.489367723465,
+  "new_scenario_elapsed_sum_s": 3173.9113199710846,
+  "status": "COMPLETE",
+  "comparison_caution": "BOA has four historical initial individuals; CBO/Sobol saw nine historical observations. One seed each; no statistical ranking."
+}

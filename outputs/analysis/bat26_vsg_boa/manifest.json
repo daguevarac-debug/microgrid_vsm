@@ -1,0 +1,100 @@
+{
+  "base_commit": "bbed709ae80762ac4e0c241cf90d2fa01c2451c7",
+  "algorithm_sha256": "f6d366c9462457bcdc5009088c38a21cb09ef000f154f87b4222631d20e1839c",
+  "protocol_sha256": "1f0be6ddd5e839bb81a98bd870661b9870b713feaad72b75ed9263657a8a5df2",
+  "algorithm_protocol_hash": "beafe0f6bf9b8a46a9d313ca3a1ed484b248913dbe2ea47fea79b720d7438f28",
+  "model_fingerprint": "e35260f0b09ac48d47dddef617595feb6f0eb50810269db93ab4b2cd1164ad10",
+  "model_manifest": {
+    "files": {
+      "outputs/analysis/bat26_vsg_cbo/protocol.json": "e101fa89d314b345709625f5c5af58adf05ecde3ca07fe9ca3f2366865ae87c4",
+      "outputs/analysis/bat26_vsg_optimization/design.json": "a42051aa5e209f152a1be9829467481d3d6a2ca4589b98553099080f7aed68a9",
+      "src/bess/__init__.py": "daff5e593d7bc7f2606eee9019803fa76fa7d90b9abd1db28f06d1841dd8dc4b",
+      "src/bess/aging_capacity.py": "496a8f6aecc0e893d5811ad5bd07536658aaa19316cc6a5573d5cee940a7e328",
+      "src/bess/blast_lite_adapter.py": "dc727e7fe14bf144b1a6b957a046464e71ee4044afa1e92f69eabea666c9cbaa",
+      "src/bess/blast_worker.py": "846d313be8b524544ae7049e16c8d8e0487dd88e513b885cebd1b382e8ddec68",
+      "src/bess/capacity.py": "70e96e43e63b8e4d8ebc923a9b2fc19bf5c768b09adfed9a0ee96b1fb88a421c",
+      "src/bess/characterization.py": "ed2a719e963af5cac49493b19d3a09457411c3fb1bebccc0c281ce9c7029ea5a",
+      "src/bess/dc_dc_adapter.py": "3a59e1197081324ef5501b1fd9b371914dc4ef0b1ece9a17bc632f68e8671f92",
+      "src/bess/leaf_48module_pack.py": "ee6a58377d18644743638a3a52fa4be5359c744a26d204e3ba92ee16645dccfa",
+      "src/bess/lookup_table.py": "aa4aea68cc2b4570c48785c4cee2fef35f517a30c2c277e1ceb45dd307a3ab5d",
+      "src/bess/model.py": "6b1994773b1a61ce45e5eb1264c1350b5f53190fd0dbd7b16cb2ebb1115f1e15",
+      "src/bess/phase1.py": "0e87d8f4022471211bf887983bdd1744222f4cf6f6c0ee91e7ae9dda28aaf1e8",
+      "src/bess/quasistatic_blast_coupling.py": "a846e1a1a3c4e5178884a75d20e9e51cdbc0ce9dda3320adce4c1f9f74f791c9",
+      "src/bess/validators.py": "d745d53eb42eb226367e3109699ae1116dd39463e142b93f5fecb6ccabd88ce1",
+      "src/bess_characterization.py": "cf513e9c11849058739d30f07a5e5a44dfb715c9d34e6ebbb2ff88c6656d2c88",
+      "src/bess_second_life.py": "7daacd2ca6735522049b756030299f3d1c678fd8c27759817761f6427fa0e597",
+      "src/config.py": "929b449f6a092769580b19ff93f2b4f9b9e7b87508688ff8e6d1f254721cb908",
+      "src/controllers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/controllers/base.py": "b806ba77ba718183507499c1d462443dcc15013c23f663e68c67fa7c55876609",
+      "src/controllers/dc_link_bess_pi.py": "f5b92bc8ea88501a173f8c4acd71f0f425f09e7b31f60f75b40840a8f2bc4255",
+      "src/controllers/gfm_controller.py": "60eb5bef522f0a095beb9d7ea17f3360d5b5a280cbfefd9194e2496aad85559f",
+      "src/controllers/grid_following.py": "0f2310e8cbd1304e84ea821a6a1c1c4ad63a523f61b7b69f530378a7d795cff4",
+      "src/controllers/grid_forming.py": "25cbfb3f342909816493427c24962ec3cf04001e2beceabc6a575dc6ed1f43cb",
+      "src/dclink.py": "654d8b726420d86926ee059c997a6bf54114462a7c7d1bb8f314a704c9b75ceb",
+      "src/figures/generate_methodology_flow_general.py": "88be131b7200458665785f885fc65205c4651161c45a09bd4bcc7a3c85f87333",
+      "src/ieee33_base.py": "46a2d4c29c3d481b02e35c993a983125e563c24d6c830a9eac3714212b542530",
+      "src/ieee33_coupling.py": "6ed993e8e7315a28031f1730c76df9fb37209b65d2af97357a574eef2e4d1859",
+      "src/ieee33_main.py": "1ce18597dd53a8504ca4ee7bda1503b9fe5f36be8251b93b0489d8081a487cca",
+      "src/ieee33_plots.py": "3dc98ef1de02230be9288fe35ab7284015b5f0f8f796c802587397902774487d",
+      "src/ieee33_reporting.py": "16fcb428851323cba8c6889a1737fff1f24fb7c19824dc3a67af4182650e9e1e",
+      "src/inverter_source.py": "f4d66240ccaddf1004aa1e7b88659d839279aaa0d771d4bc2f5bf60bf127a289",
+      "src/lcl_filter.py": "2abbf1fb2eb36e85defde92abea83a5c43eb7c1eca4c471ae2931ddb276ad360",
+      "src/main.py": "c3576b9f26e195c99ac9b48c88ec3751f0afbc2a8e8db324fed2a36ec2a84e3f",
+      "src/microgrid.py": "9110ee73dae3ab33147cd73552ad11aa2b4b7231b74f764321bdc6f97bccc86b",
+      "src/microgrid_bess_pi.py": "f572a8ec10cebe750ef426f099740d85a57007b79ae5ab7c933f01301b1b7f12",
+      "src/objective3_main.py": "11bb7f0118691fd14359dc69dd52be821b8b1ce34e90b2d1bbbb6cbddc232dd8",
+      "src/pv_model.py": "c4af8497db1b1e3783548cf5643a7ea906da62e587bbd991d38ed97e194d98af",
+      "src/quasistatic_microgrid.py": "cba2a05568ce2ccf0049b77a12cd3fdc0ae6f46b6d3c8778b5fdfab46998d545",
+      "src/scenario_config.py": "9b17c70ae1ff78246a52ad7066ac5fc72e49ea7066b7ccf3b5db8de1ce57951b",
+      "src/study_network.py": "11ed680cf19dc32f690396ecd273390f7b7c75adeeda533151aa352c721470ea",
+      "src/tuning_metrics.py": "412c7353fec018235ed3c4e3b3b860c283101d63346b9d05248a90398a2aa854",
+      "src/validation/bat26_vsg_cbo.py": "9994fabcf895fb0b37bb6a60358dd1f27a24a298a9d255d367731d6945e3b15c",
+      "src/validation/run_bat26_vsg_dynamic_regression.py": "1898e91d078107095a871cd2df180c6c751466b32899d8e1ff8d1ce31cd46bf0",
+      "src/validation/run_bat26_vsg_optimization.py": "dbe0e7e3c5eff726fa4c15c5d4d841099d648d82217c92d088e0f9e6d28d6090",
+      "src/validation/run_bat26_vsg_periodic.py": "252b0660e3b83ca5124bcbafdfdd13cf5682cd933457590cdae308738f1e15b1",
+      "src/validation/validate_bat26_55_n1_profile.py": "f201c55d580e5dedadc15133bbad5d5255d5028f07bf2ab25cd00a19bfe74c22",
+      "src/validation/validate_bat26_55_pack_bus_gfm.py": "09b525e5060c6f24c96df2ce10edbd69cf6a3c56b3fa5affccfee62676385af6",
+      "src/validation/validate_objective2_small_signal_stability.py": "44db3b90fc88b0c6175e38634453b269595dd484cda35c38ef6d0b747efc4406"
+    },
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "torch": "2.7.1+cpu",
+      "botorch": "0.15.1",
+      "gpytorch": "1.14"
+    },
+    "base_commit": "605df3eaa1c786c3590d586a43bca994f5ead289",
+    "fingerprint": "e35260f0b09ac48d47dddef617595feb6f0eb50810269db93ab4b2cd1164ad10"
+  },
+  "historical_audit_sha256": "ed0d03d43a0ee7dbca59c5e2b184ac2072bf7a544521f3e0360c3bd89c16030c",
+  "initial_selection": [
+    [
+      2.0,
+      200.0
+    ],
+    [
+      120.0,
+      2000.0
+    ],
+    [
+      20.0,
+      1500.0
+    ],
+    [
+      80.0,
+      200.0
+    ]
+  ],
+  "bounds": {
+    "M": [
+      2,
+      160
+    ],
+    "D": [
+      200,
+      2500
+    ]
+  },
+  "seed": 2626
+}
