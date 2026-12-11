@@ -1,15 +1,17 @@
 {
   "branch": "feat/bat26-obj2-scientific-consolidation",
   "base_commit": "7e6390693ce1a5408c462dfb52b76eb3a8ac9f14",
-  "created_utc": "2026-12-11T14:23:30.830062+00:00",
-  "scope": "Consolidación científica del Objetivo 2 (sin nuevos controladores, sin reoptimización, sin repetición de BLAST-Lite, sin modificar v15 ni iniciar Objetivo 3)",
+  "revision_of_commit": "f00e9698a89954cf209020933049fa509e0d0ec6",
+  "created_utc": "2026-12-11T14:29:44.568128+00:00",
+  "scope": "Consolidación científica del Objetivo 2 (correcciones matemáticas, científicas, de envejecimiento, alcance y editoriales; sin nuevos controladores, sin reoptimización, sin repetición de BLAST-Lite, sin modificar v15 ni iniciar Objetivo 3)",
   "roma_access": "not_accessible_from_environment",
   "gdrive_source_folder": "1MBbI7t3LPpjxxs82fGWKD5tF61LKNo31",
   "deliverables_sha256": {
-    "docs/bat26-obj2-scientific-consolidation.md": "b8faad036c0e45b66cdd8ec287e72ce16458601d9348530d20739554769354b9",
-    "docs/bat26-obj2-evidence-matrix.md": "f24870f97f495469085831c52fbb1a4b6d9d268e8ba4a0380a441513e1563861",
-    "docs/bat26-obj2-director-review.md": "c8462256d46b83567905eeb88f72aebd768c521500c3ef37ec8780562a19f097",
-    "docs/bat26-58-editorial-update-plan.md": "0b56c3ce02983d149be6412ca847753a2feaf792ae5772bdf421ebf07e4d22cf"
+    "docs/bat26-obj2-scientific-consolidation.md": "9f226fd0141a765a41e82df6d840b1bb26e1119d36c7d11d8c0cce8c5a85171a",
+    "docs/bat26-obj2-evidence-matrix.md": "30df8e3a84c0c2d38a4458a9d21606ae636ce0993cc9df7d7477ec9f0ad0aab5",
+    "docs/bat26-obj2-director-review.md": "01c400f392d26bef11d11aa497862de202d733c347a891bb9986b449bf0e3be8",
+    "docs/bat26-58-editorial-update-plan.md": "8df1a54f312bd2f4fe05b606a60945381ec10c22cbcb8e35db42dd7d4e5f5ef9",
+    "docs/bat26-obj2-corrections-log.md": "094d153de6629c60e21d52037380936f410cd38cc942bfc6dc6052f6c7aeeafe"
   },
   "referenced_manifests": [
     "outputs/analysis/bat26_vsg_pcc_final/manifest.json",
