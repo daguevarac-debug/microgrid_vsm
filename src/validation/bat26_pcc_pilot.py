@@ -14,7 +14,7 @@ from controllers.pcc_voltage_control import PCCVoltageGFM
 
 OUT=OLD.parent/'bat26_vsg_pcc_control'
 # Pre-registered design, feedforward is average measured-current slope 3.194/9.57.
-# PI crossover targeted at 10 rad/s, far below 10 krad/s LCL modes; low-frequency PCC/bridge gain ~0.97.
+# PI crossover targeted near 1 rad/s, far below 10 krad/s LCL modes; low-frequency PCC/bridge gain ~0.97.
 GAINS=dict(feedforward_ohm=.334,kp=.1,ki=1.0,kaw=20.0)
 
 class Augmented:
@@ -35,17 +35,18 @@ class Augmented:
         return d
 
 
-def initialize(s,mode):
+def initialize(s,mode, load_W=3000., throughput=0., seed_state=None):
     m=Augmented(s,mode)
-    seed=json.loads((OLD/s['id']/'sobol'/'verification.json').read_text())['pre']['state']
+    m.base.load_profile=lambda t:load_W
+    seed=json.loads((OLD/s['id']/'sobol'/'verification.json').read_text())['pre']['state'] if seed_state is None else seed_state
     inds=np.r_[IDX,15] if mode=='pi' else IDX
     scales=np.r_[S,5.] if mode=='pi' else S
     ders=np.r_[DERS,10.] if mode=='pi' else DERS
     def unpack(z):
-        x=np.zeros(16);x[inds]=z*scales;x[12]=s['soc'];return x
+        x=np.zeros(16);x[inds]=z*scales;x[12]=s['soc'];x[14]=throughput;return x
     def fun(z):
         x=unpack(z);d=m.rotating(0,x,x[10],True);return d[inds]/ders
-    z=np.r_[np.asarray(seed)[IDX]/S,0.] if mode=='pi' else np.asarray(seed)[IDX]/S
+    z=np.r_[np.asarray(seed)[IDX]/S,float(seed[15]) if len(seed)>15 else 0.] if mode=='pi' else np.asarray(seed)[IDX]/S
     low=np.r_[205/340,np.repeat(-5.,3),np.repeat(-3.,3),np.repeat(-5.,3),350/377,-3.]
     high=np.r_[450/340,np.repeat(5.,3),np.repeat(3.,3),np.repeat(5.,3),410/377,3.]
     if mode=='pi':low=np.r_[low,-30.];high=np.r_[high,30.]
