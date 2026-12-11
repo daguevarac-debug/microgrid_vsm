@@ -1,0 +1,116 @@
+{
+  "base": "dea67dbfe97fd4e17e826b8f5cb2383942bad8ed",
+  "strategies": {
+    "historical": [
+      80,
+      1500
+    ],
+    "grid": [
+      120,
+      2000
+    ],
+    "sobol": [
+      126.400642,
+      629.032697
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "temperature_C": 25,
+      "irradiance_W_m2": 1000,
+      "soc": 0.6,
+      "qeff_Ah": 44.1,
+      "load_post_W": 3600
+    },
+    {
+      "id": "S2",
+      "temperature_C": 25,
+      "irradiance_W_m2": 800,
+      "soc": 0.3,
+      "qeff_Ah": 35.854,
+      "load_post_W": 3600
+    },
+    {
+      "id": "S3",
+      "temperature_C": 45,
+      "irradiance_W_m2": 1000,
+      "soc": 0.3,
+      "qeff_Ah": 35.854,
+      "load_post_W": 3600
+    },
+    {
+      "id": "S4",
+      "temperature_C": 45,
+      "irradiance_W_m2": 800,
+      "soc": 0.6,
+      "qeff_Ah": 44.1,
+      "load_post_W": 3600
+    },
+    {
+      "id": "H1",
+      "temperature_C": 65,
+      "irradiance_W_m2": 1000,
+      "soc": 0.6,
+      "qeff_Ah": 34.485,
+      "load_post_W": 3600
+    },
+    {
+      "id": "H2",
+      "temperature_C": 45,
+      "irradiance_W_m2": 800,
+      "soc": 0.3,
+      "qeff_Ah": 33,
+      "load_post_W": 3600
+    },
+    {
+      "id": "H3",
+      "temperature_C": 25,
+      "irradiance_W_m2": 1000,
+      "soc": 0.6,
+      "qeff_Ah": 44.1,
+      "load_post_W": 4200
+    },
+    {
+      "id": "H4",
+      "temperature_C": 65,
+      "irradiance_W_m2": 800,
+      "soc": 0.15,
+      "qeff_Ah": 34.485,
+      "load_post_W": 4200
+    },
+    {
+      "id": "H5",
+      "temperature_C": 45,
+      "irradiance_W_m2": 1000,
+      "soc": 0.85,
+      "qeff_Ah": 33,
+      "load_post_W": 3600
+    }
+  ],
+  "load_pre_W": 3000,
+  "p_ref_W": 4000,
+  "horizon_s": 5.7,
+  "bounds": {
+    "vdc_min_V": 327.5020881285063,
+    "vdc_max_V": 357,
+    "vdc_excursion_fraction": 0.05,
+    "vac_min_V": 104.5,
+    "vac_max_V": 115.5,
+    "soc_min": 0.1,
+    "soc_max": 0.9,
+    "soh_min": 0.5,
+    "pack_voltage_min_V": 240,
+    "pack_voltage_max_V": 398.4,
+    "pack_current_abs_A": 10,
+    "bus_current_abs_A": 20,
+    "bus_power_abs_W": 5000,
+    "modulation_max": 0.95,
+    "frequency_drop_Hz": 0.5,
+    "frequency_band_Hz": 0.1,
+    "recovery_max_s": 5,
+    "recovery_dwell_s": 0.5
+  },
+  "design": "Keep all three pairs fixed, including the explicitly approved six-decimal Sobol pair. H2/H5 at retirement are diagnostic. S1-S4 in-sample, H1-H5 independent. Post equilibria conditioned on terminal slow states. N4 excluded, remains BLOCKED at 1.2 s; 201 V pre-UVLO diagnostic, physical UVLO 200 V.",
+  "classification": "FAIL for demonstrated design violations or resolved transverse instability; BLOCKED for missing numerical evidence; REVIEW for unresolved mode, nonsmooth operating point or inadequate numerical margin; PASS for completed, admissible, locally stable cases. Worst documented outcome FAIL > BLOCKED > REVIEW > PASS. Diagnostic retirement label is independent of verdict."
+}
